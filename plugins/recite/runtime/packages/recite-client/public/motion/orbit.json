@@ -1,0 +1,9 @@
+{
+  "format": "recite-orbit/v1",
+  "color": "#55e6d4",
+  "accent": "#ffa35d",
+  "particles": 380,
+  "rings": 6,
+  "speed": 0.88,
+  "seed": 177
+}

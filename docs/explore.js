@@ -7,7 +7,7 @@ const at = (path) => mount + path;
 const api = (path) => at(path + (isStatic ? ".json" : ""));
 const imageOf = (work) => at(work.previewUrl + (isStatic ? ".jpg" : ""));
 const release =
-  "https://github.com/renyuxin6666-tech/digbuild-recite/releases/tag/v0.2.1";
+  "https://github.com/renyuxin6666-tech/digbuild-recite/releases/tag/v0.3.0";
 const github = "https://github.com/renyuxin6666-tech/digbuild-recite";
 const escape = (value) =>
   String(value).replace(
@@ -90,6 +90,8 @@ async function data(url, signal) {
 function nav() {
   document.documentElement.lang = cn ? "zh-CN" : "en";
   $("explore-link").textContent = t("Explore", "探索");
+  $("studio-link").textContent = t("Film", "首映");
+  $("studio-link").href = at("/studio/" + t("en.html",""));
   $("creators-link").textContent = t("Creators", "创作者");
   $("research-link").textContent = t("Research", "研究");
   $("install-link").textContent = t("Get plugin ↗", "获取插件 ↗");
@@ -550,8 +552,8 @@ function reader(research) {
         t("Work with ReCite", "用 ReCite 接着做") +
         "</h1><p>" +
         t(
-          "Bring a building you already have into Codex. Check the version, choose an object and save your change as a new Blender file.",
-          "在 Codex 里接着做手头的建筑模型。先核对版本，选定一个构件，把这次改动保存为新的 Blender 文件。",
+          "Ask Codex to find a game effect, reuse it in a web component, or continue a building you already have.",
+          "告诉 Codex 要做什么。你可以从粒子动效开始，把它用在游戏和网页里，也可以接续手头的建筑模型。",
         ) +
         '</p><a class="cta" href="' +
         release +
@@ -561,26 +563,26 @@ function reader(research) {
         t("Set up", "安装与配置") +
         "</h2><ol><li>" +
         t(
-          "Install Node.js 20 or later. Download and extract recite-codex-preview.zip from release v0.2.1.",
-          "安装 Node.js 20 或更新版本，从 v0.2.1 下载并解压 recite-codex-preview.zip。",
+          "Install Node.js 20 or later. Download and extract recite-codex-preview.zip from release v0.3.0.",
+          "安装 Node.js 20 或更新版本，从 v0.3.0 下载并解压 recite-codex-preview.zip。",
         ) +
         "</li><li>" +
         t("From the extracted directory, run", "在解压目录运行") +
         "<pre><code>codex plugin marketplace add .\ncodex plugin add recite@digbuild-recite-public</code></pre></li><li>" +
         t(
-          "For local editing, set RECITE_PROJECT_ROOT and RECITE_BLENDER_PATH for the plugin. Open a new Codex chat in the project.",
-          "在插件环境中设置 RECITE_PROJECT_ROOT 与 RECITE_BLENDER_PATH，再在项目里打开新的 Codex 对话。",
+          "Set RECITE_PROJECT_ROOT for local outputs. Set RECITE_BLENDER_PATH as well for building edits. Open a fresh project chat.",
+          "为插件设置 RECITE_PROJECT_ROOT 后，在选定项目中打开新的 Codex 对话。编辑建筑时再设置 RECITE_BLENDER_PATH。",
         ) +
         ' <a href="' +
         github +
-        '#install-in-codex">' +
+        '/blob/main/guides/install.md">' +
         t("Configuration examples", "查看配置示例") +
         " ↗</a></li></ol></section><section><h2>" +
-        t("Try one edit", "尝试一次修改") +
+        t("Try the motion or building workflow", "试一次动效或建筑接续") +
         "</h2><p>" +
         t(
-          "Choose a building in the collection and copy its prompt. Put the authorised Blender file in your project. Ask your agent to check the handoff, make one supported move and reopen the saved copy.",
-          "在收藏中选一座建筑，复制给 Codex 的任务。将获准使用的 Blender 文件放进项目，让 Agent 核对交接单、移动一个支持的构件，再重新打开保存的副本。",
+          "Ask Codex to find an orbital particle portal and generate both the game and web outputs. For a building, choose a work and copy its prompt. Put the authorised Blender file in your project. Ask your agent to check the handoff, make one supported move and reopen the saved copy.",
+          "告诉 Codex「找一个粒子传送门，同时生成游戏和网页两个版本」。想改建筑，可以在收藏中选一件作品，复制任务。将获准使用的 Blender 文件放进项目，让 Agent 核对交接单、移动一个支持的构件，再重新打开保存的副本。",
         ) +
         '</p><a href="' +
         at("/") +

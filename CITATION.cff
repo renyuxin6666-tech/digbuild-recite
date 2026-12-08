@@ -4,7 +4,7 @@ title: "DIGBUILD ReCite"
 type: software
 authors:
   - name: "DIGBUILD"
-version: "0.2.1"
+version: "0.3.0"
 repository-code: "https://github.com/renyuxin6666-tech/digbuild-recite"
 url: "https://renyuxin6666-tech.github.io/digbuild-recite/"
 keywords:

@@ -1,10 +1,14 @@
 # ReCite
 
-**Let an agent build on someone’s work and keep the creator in the credits.** A Blender model arrives with an author and a history. After another person edits it in Codex and hands over a new file, those details are easy to lose. ReCite carries the declared source, licence and file version through the edit and into a record of what the new work used.
+**Give your agent a task. Let it find work to build on and carry the maker into the result.** Search a collection of buildings, a motion preset or a creator-selected catalog of scripts and components. Share a declaration and version fingerprint while keeping the source file with its holder.
 
-[Explore the 3D collection](https://renyuxin6666-tech.github.io/digbuild-recite/) · [Walk through the Huayan handoff](https://renyuxin6666-tech.github.io/digbuild-recite/cases/huayan/en.html) · [For creators](https://renyuxin6666-tech.github.io/digbuild-recite/creators/) · [Run the example](examples/first-reuse/) · [中文](README.zh-CN.md)
+[Watch The Next Maker and try the effect](https://renyuxin6666-tech.github.io/digbuild-recite/studio/en.html) · [Install in Codex](guides/install.md) · [中文](README.zh-CN.md)
 
-[![The interactive ReCite collection showing the Yingxian timber pagoda and the building selector](media/collection.jpg)](https://renyuxin6666-tech.github.io/digbuild-recite/work/yingxian-pagoda/)
+[![Watch the 52-second launch film](docs/studio/poster.jpg)](https://renyuxin6666-tech.github.io/digbuild-recite/studio/en.html)
+
+- [Orbital Echo](examples/orbital-echo/) — use a particle preset in a game portal and a web palette component. Inspect both local receipts.
+- [Huayan field case](https://renyuxin6666-tech.github.io/digbuild-recite/cases/huayan/en.html) — follow a two-maker handoff through the original model, returned geometry and creator readback.
+- [Spatial collection](https://renyuxin6666-tech.github.io/digbuild-recite/) — explore 13 buildings and prepare an exact-version Blender handoff.
 
 ## Follow one edit
 
@@ -39,7 +43,7 @@ codex plugin marketplace add renyuxin6666-tech/digbuild-recite
 codex plugin add recite@digbuild-recite-public
 ```
 
-Start a new Codex chat. You can search the bundled collection immediately. For local edits, point the plugin to the project you chose and your Blender executable. [Configuration and troubleshooting](guides/install.md) · [Versioned plugin download](https://github.com/renyuxin6666-tech/digbuild-recite/releases/tag/v0.2.1)
+Start a new Codex chat. You can search the bundled collection immediately. For local edits, point the plugin to the project you chose and your Blender executable. [Configuration and troubleshooting](guides/install.md) · [Versioned plugin download](https://github.com/renyuxin6666-tech/digbuild-recite/releases/tag/v0.3.0)
 
 ## What creators can do with a use record
 

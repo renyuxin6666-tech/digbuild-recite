@@ -2,6 +2,8 @@
 
 ReCite lets Codex discover building-model declarations and register an exact local Blender version. The public showcase stores previews and metadata. Creators authorise and deliver model files separately.
 
+For task-led discovery, ask for a particle portal or supply a shared project-relative catalog. The bundled orbital motion adapter generates a game scene or web component plus a checked local receipt. The project activity tool lists these outputs and their pending review status. Motion needs Node.js; the building workflow also needs Blender.
+
 ## Install in Codex
 
 1. Install Node.js 20 or newer. Confirm that `node --version` works in the terminal used by Codex.

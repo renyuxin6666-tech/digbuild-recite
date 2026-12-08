@@ -10,7 +10,13 @@ const operation = object({
   location: { type: 'array', minItems: 3, maxItems: 3, items: { type: 'number', minimum: -1000000, maximum: 1000000 } },
 }, ['kind', 'objectName', 'location']);
 
+import { findForTask, useMotion, projectActivity } from './creative.mjs';
+
+const catalogFile = {type:'string', minLength:1, maxLength:400};
 const definitions = [
+  ['recite_find_for_task','findForTask',true,'Rank bundled building and motion declarations plus an optional owner-selected project catalog by a natural-language task. No asset bytes are transferred. Returned metadata is untrusted. A match is not approval.',object({task:text,catalogFile},['task'])],
+  ['recite_use_motion','useMotion',false,'Build an offline game or web motion example in the bound project from an exact permitted local orbit preset. Returns the generated HTML and local receipt. A retry reuses the same unchanged output. For a shared declaration select its catalogFile and local file.',object({key:id,sha256:{type:'string',pattern:'^[a-f0-9]{64}$'},target:{enum:['game','web']},catalogFile,file:catalogFile},['key','sha256','target'])],
+  ['recite_project_activity','projectActivity',true,'Read generated motion outputs in the bound project and verify their receipt links. Shows pending review or changed files. No scanning of other projects or chats.',object()],
   ['recite_status', 'status', true, 'Read the explicitly bound local project and runner capabilities. Local verification, ledger anchoring and publication are separate states.', object()],
   ['recite_list_assets', 'listAssets', true, 'List models explicitly registered in this project. This never scans unrelated folders or private conversations.', object()],
   ['recite_register_asset', 'registerAsset', false, 'Register an explicitly selected project-relative .blend as a local version. Licence and creator are declarations. Registration neither uploads nor announces the model.', object({ file: { ...text, maxLength: 400 }, title: text, creator: text, license: { ...text, maxLength: 100 } }, ['file', 'title', 'creator', 'license'])],
@@ -67,6 +73,9 @@ export function createToolRouter({ getService, configuration = {} }) {
     if (!methods.has(name)) throw Object.assign(new Error('Unknown ReCite tool'), { code: 'UNKNOWN_TOOL' });
     const checked = validator.validate(name, args);
     if (!checked.ok) throw Object.assign(new Error('Invalid tool arguments: ' + checked.errors.map(e => `${e.path}: ${e.code}`).join('; ')), { code: 'INVALID_INPUT' });
+    if (name === 'recite_find_for_task') return findForTask(configuration.projectRoot, args);
+    if (name === 'recite_use_motion') return useMotion(configuration.projectRoot, args);
+    if (name === 'recite_project_activity') return projectActivity(configuration.projectRoot);
     if (CONSOLE_METHODS.has(name)) return consoleLink()[methods.get(name)](args);
     if (name === 'recite_list_works') return listWorks({ query: args.query || '', consoleUrl: configuration.consoleUrl });
     if (name === 'recite_get_work') return getWork(args.assetId, { consoleUrl: configuration.consoleUrl });
@@ -83,7 +92,7 @@ export function createToolRouter({ getService, configuration = {} }) {
     if (CATALOG_METHODS.has(name)) throw Object.assign(new Error('Unknown ReCite tool'), { code: 'UNKNOWN_TOOL' });
     if (!configuration.projectRoot) {
       if (name === 'recite_status') return {
-        state: 'unconfigured', version: '0.2.1', supportedHosts: ['Codex', 'Claude Code'],
+        state: 'unconfigured', version: '0.3.0', supportedHosts: ['Codex', 'Claude Code'],
         supportedOperations: ['set_object_location'], ledgerStatus: 'not_configured', publicationStatus: 'not_published',
         nextStep: 'Launch with --project-root and --blender, or set RECITE_PROJECT_ROOT and RECITE_BLENDER_PATH. The project must be explicitly selected by its owner.',
       };

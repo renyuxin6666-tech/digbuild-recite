@@ -9,9 +9,11 @@ codex plugin marketplace add renyuxin6666-tech/digbuild-recite
 codex plugin add recite@digbuild-recite-public
 ```
 
-Alternatively, extract `recite-codex-preview.zip` from [release v0.2.1](https://github.com/renyuxin6666-tech/digbuild-recite/releases/tag/v0.2.1). Run `codex plugin marketplace add .` from its extracted root, then the same plugin-add command. The ZIP SHA-256 is `caf7e77f64f258358f5c8b3e88318cc1cb2b376961e8dbc947710c8ccc3c8289`.
+Alternatively, extract `recite-codex-preview.zip` from [release v0.3.0](https://github.com/renyuxin6666-tech/digbuild-recite/releases/tag/v0.3.0). Run `codex plugin marketplace add .` from its extracted root, then the same plugin-add command. The Release includes a SHA-256 file for the standalone ZIP.
 
 Open a fresh project chat. Ask: **“Use ReCite to find Villa Savoye and show its source declaration.”** Finding a work checks the catalogue path. A model edit requires a project binding and a Blender executable.
+
+For motion discovery, ask Codex to find a particle portal for a game. Generating the game and web demos needs a bound project and Node.js. Blender is optional for this workflow. [Walk through the motion example](../examples/orbital-echo/)
 
 ## Bind one project
 

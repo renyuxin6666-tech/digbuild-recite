@@ -1,2 +1,7 @@
 *.surface binary
 *.points binary
+**/studio/*.mp4 binary
+**/studio/*.jpg binary
+**/studio/*.html text eol=lf
+**/motion/orbit.json text eol=lf
+**/src/orbit.mjs text eol=lf

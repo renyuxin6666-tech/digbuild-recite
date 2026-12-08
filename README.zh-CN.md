@@ -1,10 +1,17 @@
 # ReCite
 
-**让别人的 Agent 用上你的作品，也让下一份成果说得清你的贡献。** 一座建筑已经有人建好了。下一个人只想改一扇门，理应能从现有模型接着做。等新文件交到第三个人手上，最初的建模者也应该有据可查。ReCite 把作者声明、许可和具体版本带进 Codex 的工作过程，在修改成功后记录这次采用。
+**让 Agent 找到别人做好的作品，接着创作，把来源带进新成果。** 你只需告诉 Codex 想做什么。它可以按任务检索建筑或动效，也能读一份由创作者分享的脚本、组件清单。创作者只需提供作品说明和版本指纹，源文件可以留在自己手里。
 
-[探索 13 座建筑](https://renyuxin6666-tech.github.io/digbuild-recite/) · [走一遍华严寺双人接续](https://renyuxin6666-tech.github.io/digbuild-recite/cases/huayan/) · [创作者入口](https://renyuxin6666-tech.github.io/digbuild-recite/creators/) · [跑一次实例](guides/first-reuse.zh-CN.md) · [English](README.md)
+[观看《下一位创作者》并试用动效](https://renyuxin6666-tech.github.io/digbuild-recite/studio/) · [安装 Codex 插件](guides/install.md) · [English](README.md)
 
-[![应县木塔三维预览和建筑选择栏](media/collection.jpg)](https://renyuxin6666-tech.github.io/digbuild-recite/work/yingxian-pagoda/)
+[![播放 52 秒短片《下一位创作者》](docs/studio/poster.jpg)](https://renyuxin6666-tech.github.io/digbuild-recite/studio/)
+
+| 我想试什么 | 从这里开始 |
+| --- | --- |
+| 找到一种动效，同时用在游戏和网页里 | [星环回响 · Codex 跟做与项目记录](examples/orbital-echo/) |
+| 看两个人怎样交接真实建筑模型 | [华严寺 · 实测剖面与作者回执](https://renyuxin6666-tech.github.io/digbuild-recite/cases/huayan/) |
+| 让别人的 Agent 找到我做的组件或脚本 | [创建自己的作品声明](examples/orbital-echo/#让别人的-agent-找到你的作品) |
+| 选择一座建筑继续工作 | [探索 13 件建筑作品](https://renyuxin6666-tech.github.io/digbuild-recite/) |
 
 ## 从一次借用看双方能得到什么
 
@@ -36,7 +43,7 @@ codex plugin marketplace add renyuxin6666-tech/digbuild-recite
 codex plugin add recite@digbuild-recite-public
 ```
 
-新开项目对话即可检索作品。编辑前还需要绑定本地项目与 Blender。网站中的 13 座建筑提供浏览和版本交接，完整可编辑模型由获准持有者另行交付。[安装与排错](guides/install.md) · [插件 v0.2.1](https://github.com/renyuxin6666-tech/digbuild-recite/releases/tag/v0.2.1)
+新开项目对话即可检索作品。编辑前还需要绑定本地项目与 Blender。网站中的 13 座建筑提供浏览和版本交接，完整可编辑模型由获准持有者另行交付。[安装与排错](guides/install.md) · [插件 v0.3.0](https://github.com/renyuxin6666-tech/digbuild-recite/releases/tag/v0.3.0)
 
 ## 深入了解
 

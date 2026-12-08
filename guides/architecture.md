@@ -1,6 +1,6 @@
 # From a source declaration to a local adoption
 
-ReCite’s broader research question is how agents can continue digital work across projects while keeping its origin visible. This public distribution contains the collection, a Codex plugin and an executable Blender example. The boundary below describes this release.
+ReCite’s broader research question is how agents can continue digital work across projects while keeping its origin visible. This public distribution contains the collection, a Codex plugin and an executable Blender example. The diagram below describes the Blender workflow. The [motion workflow](../examples/orbital-echo/) ranks selected metadata, matches a local JSON preset, generates an offline HTML, and rereads its receipt in the chosen project.
 
 ```mermaid
 flowchart LR

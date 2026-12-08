@@ -1,0 +1,62 @@
+{
+  "task": "给游戏通关做一个粒子传送门，也用在网页配色导出时的成功反馈里",
+  "candidate": {
+    "assetId": "orbital-echo",
+    "title": "Orbital Echo · 星环回响",
+    "kind": "motion-preset",
+    "creator": "DIGBUILD",
+    "licence": "CC0-1.0",
+    "sha256": "eb48d209505b17dffb859e138c54d255ff4b8f07adc1478381ba409b008bfe37",
+    "keywords": [
+      "游戏",
+      "动效",
+      "粒子",
+      "传送门",
+      "解锁",
+      "成功反馈",
+      "组件",
+      "配色",
+      "按钮",
+      "particle",
+      "portal",
+      "orbit",
+      "unlock",
+      "game",
+      "motion",
+      "effect",
+      "palette",
+      "button",
+      "success",
+      "animation"
+    ],
+    "key": "demo:orbital-echo",
+    "state": "candidate",
+    "next": "recite_use_motion"
+  },
+  "outputs": [
+    {
+      "record": "recite-outputs/1fa51f6b62dc43a446e029f31e868ab0f26dc932f1753da9ec2e98aceebe60d7/receipt.json",
+      "format": "recite-motion-use/v1",
+      "assetId": "demo:orbital-echo",
+      "sourceSHA256": "eb48d209505b17dffb859e138c54d255ff4b8f07adc1478381ba409b008bfe37",
+      "outputSHA256": "ce31f18a9456cd5d4d04821452bdf6ec7d9000016fb575ef92796b046d254836",
+      "creator": "DIGBUILD",
+      "licence": "CC0-1.0",
+      "target": "game",
+      "status": "generated",
+      "review": "pending"
+    },
+    {
+      "record": "recite-outputs/9141ec6c0ec65a590c962121f231180e3bade024acb03358977c689c61da3a01/receipt.json",
+      "format": "recite-motion-use/v1",
+      "assetId": "demo:orbital-echo",
+      "sourceSHA256": "eb48d209505b17dffb859e138c54d255ff4b8f07adc1478381ba409b008bfe37",
+      "outputSHA256": "b52209269f45ad53e39c78bd0c71cdab7f8791bd68e5c97a97690850c5ecaa0e",
+      "creator": "DIGBUILD",
+      "licence": "CC0-1.0",
+      "target": "web",
+      "status": "generated",
+      "review": "pending"
+    }
+  ]
+}

@@ -29,3 +29,12 @@ for (const name of ['measurements.json', 'return.json', 'author.json']) {
 }
 for (const name of ['index.html', 'en.html', 'case.css']) await file('docs/cases/huayan/' + name);
 await import('../examples/huayan-handoff/verify.mjs');
+
+const motionRecords = await json('docs/studio/records.json');
+assert.equal(motionRecords.outputs.length,2);
+assert.deepEqual(motionRecords.outputs.map(r=>r.target).sort(),['game','web']);
+for (const r of motionRecords.outputs) {
+  assert.equal(createHash('sha256').update(await file('docs/studio/'+r.target+'.html')).digest('hex'), r.outputSHA256);
+  assert.equal(r.sourceSHA256,motionRecords.candidate.sha256);
+}
+for (const name of ['index.html','en.html','the-next-maker.mp4','poster.jpg','film-en.vtt','film-zh.vtt']) await file('docs/studio/'+name);
