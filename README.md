@@ -2,7 +2,7 @@
 
 **Give your agent a task. Let it find work to build on and carry the maker into the result.** Use Codex, WorkBuddy or Grok Bot to search a collection of buildings, a motion preset or a creator-selected catalog of scripts and components. Share a declaration and version fingerprint while keeping the source file with its holder.
 
-[Watch The Next Maker and try the effect](https://renyuxin6666-tech.github.io/digbuild-recite/studio/en.html) · [Choose your client](https://renyuxin6666-tech.github.io/digbuild-recite/install/) · [中文](README.zh-CN.md)
+[Watch The Next Maker and try the effect](https://renyuxin6666-tech.github.io/digbuild-recite/studio/en.html) · [Creator desk](https://renyuxin6666-tech.github.io/digbuild-recite/creators/) · [Choose your client](https://renyuxin6666-tech.github.io/digbuild-recite/install/) · [中文](README.zh-CN.md)
 
 [![Watch the 52-second launch film](docs/studio/poster.jpg)](https://renyuxin6666-tech.github.io/digbuild-recite/studio/en.html)
 

@@ -2,7 +2,7 @@
 
 **让 Agent 找到别人做好的作品，接着创作，把来源带进新成果。** 告诉 Codex、WorkBuddy 或 Grok Bot 你想做什么。它可以按任务检索建筑或动效，也能读一份由创作者分享的脚本、组件清单。创作者只需提供作品说明和版本指纹，源文件可以留在自己手里。
 
-[观看《下一位创作者》并试用动效](https://renyuxin6666-tech.github.io/digbuild-recite/studio/) · [选择客户端并安装](https://renyuxin6666-tech.github.io/digbuild-recite/install/) · [English](README.md)
+[观看《下一位创作者》并试用动效](https://renyuxin6666-tech.github.io/digbuild-recite/studio/) · [打开创作者看板](https://renyuxin6666-tech.github.io/digbuild-recite/creators/?lang=zh) · [选择客户端并安装](https://renyuxin6666-tech.github.io/digbuild-recite/install/) · [English](README.md)
 
 [![播放 52 秒短片《下一位创作者》](docs/studio/poster.jpg)](https://renyuxin6666-tech.github.io/digbuild-recite/studio/)
 

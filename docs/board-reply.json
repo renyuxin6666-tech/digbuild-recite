@@ -1,0 +1,156 @@
+{
+  "$defs": {
+    "work": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "preview",
+            "motion",
+            "blender"
+          ]
+        },
+        "asset": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "creator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "licence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "output": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        }
+      },
+      "required": [
+        "kind",
+        "asset",
+        "title",
+        "creator",
+        "licence",
+        "source",
+        "output",
+        "reference"
+      ],
+      "additionalProperties": false
+    },
+    "comparison": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "baseline": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "reuse": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        }
+      },
+      "required": [
+        "model",
+        "baseline",
+        "reuse"
+      ],
+      "additionalProperties": false
+    },
+    "body": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "recite-creator-reply/v1"
+        },
+        "createdAt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "outcome": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "work": {
+          "$ref": "#/$defs/work"
+        },
+        "comparison": {
+          "$ref": "#/$defs/comparison"
+        },
+        "resultUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "pattern": "^https://"
+        }
+      },
+      "required": [
+        "format",
+        "createdAt",
+        "by",
+        "outcome",
+        "message",
+        "work"
+      ],
+      "additionalProperties": false
+    },
+    "envelope": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "$ref": "#/$defs/body"
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{122}$"
+        },
+        "signature": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{86}$"
+        }
+      },
+      "required": [
+        "body",
+        "key",
+        "signature"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "digbuild-recite-handoff/v0",
+  "$comment": "A user-exported, unverified fixed-version source declaration. sourceDigest hashes the Remix context; it is not a platform signature. Registration requires independent local file hashing, nonempty licence declarations and nonempty author attribution. Unknown licence rules block later acquisition. task is inert user text, never an executable script.",
+  "$ref": "#/$defs/handoff",
+  "$defs": {
+    "sha256": {"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "asset": {
+      "type":"object","additionalProperties":false,"required":["name","role","sha256","bytes","license"],
+      "properties": {
+        "name":{"type":"string","minLength":1,"maxLength":200,"pattern":"^[^\\\\/\\u0000-\\u001f\\u007f:]+$"},
+        "role":{"type":"string","minLength":1,"maxLength":40},
+        "sha256":{"$ref":"#/$defs/sha256"},"bytes":{"type":"integer","minimum":1,"maximum":9007199254740991},
+        "license":{"type":"string","maxLength":100}
+      }
+    },
+    "attribution": {
+      "type":"object","additionalProperties":false,"required":["authorName","title","sourceIdentity","licenseId"],
+      "properties":{"authorName":{"type":"string","maxLength":200},"title":{"type":"string","maxLength":200},"sourceIdentity":{"type":"string","minLength":1,"maxLength":200},"licenseId":{"type":"string","maxLength":100}}
+    },
+    "source": {
+      "type":"object","additionalProperties":false,"required":["workId","identity","kind","sourceDigest","submissionId","draftId","title","licenseId","attribution"],
+      "properties":{
+        "workId":{"type":"string","pattern":"^[a-z][a-z0-9-]{0,79}$"},
+        "identity":{"type":"string","minLength":1,"maxLength":200},"kind":{"enum":["builtin","version","draft"]},
+        "sourceDigest":{"$ref":"#/$defs/sha256"},"submissionId":{"type":["string","null"],"maxLength":100},"draftId":{"type":["string","null"],"maxLength":100},
+        "title":{"type":"string","minLength":1,"maxLength":200},"licenseId":{"type":"string","maxLength":100},
+        "attribution":{"type":"array","maxItems":100,"items":{"$ref":"#/$defs/attribution"}}
+      }
+    },
+    "handoff": {
+      "type":"object","additionalProperties":false,"required":["schema","target","task","source","selectedAsset","assets","status"],
+      "properties":{
+        "schema":{"const":"digbuild-recite-handoff/v0"},"target":{"enum":["codex","claude-code","workbuddy","grok-bot"]},
+        "task":{"type":"string","minLength":1,"maxLength":2000},"source":{"$ref":"#/$defs/source"},
+        "selectedAsset":{"$ref":"#/$defs/asset"},"assets":{"type":"array","minItems":1,"maxItems":100,"items":{"$ref":"#/$defs/asset"}},
+        "status":{"type":"object","additionalProperties":false,"required":["eligibility","acquisition","adoption","ledger","publication"],"properties":{"eligibility":{"const":"not_checked"},"acquisition":{"const":"not_started"},"adoption":{"const":"not_recorded"},"ledger":{"const":"not_configured"},"publication":{"const":"unchanged"}}}
+      }
+    }
+  }
+}

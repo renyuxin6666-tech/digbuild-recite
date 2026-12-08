@@ -20,6 +20,10 @@ let cn = false;
 try {
   cn = localStorage.getItem("recite-language") === "zh";
 } catch {}
+if (location.pathname.replace(/\/+$/, '').endsWith('/creators')) {
+  const preference = new URLSearchParams(location.search).get('lang');
+  if (['en','zh'].includes(preference)) cn = preference === 'zh';
+}
 const t = (en, zh) => (cn ? zh : en);
 const worksInfo = {
   "yingxian-pagoda": ["Yingxian Pagoda", "Shanxi, China", "中国 · 山西", 0.46],
@@ -566,6 +570,15 @@ async function boot() {
   nav();
   if (path() === "/creators") {
     document.title = t("Creator credit", "创作者署名") + " — ReCite";
+    if (location.hash !== '#record') {
+      if (!document.querySelector('link[data-creator-board]')) {
+        const css=document.createElement('link');css.rel='stylesheet';css.href=at('/creator-board.css');css.dataset.creatorBoard='';document.head.append(css);
+      }
+      const { showBoard }=await import('./creator-board.js');
+      const zh=cn;
+      await showBoard({element:$('app'),t:(en,ch)=>zh?ch:en,at});
+      return;
+    }
     const { showCreatorGuide } = await import("./creator-guide.js");
     await showCreatorGuide({ element: $("app"), t, at, github });
     return;
@@ -625,9 +638,11 @@ $("language").onclick = () => {
       $("rail").scrollLeft = offset;
     });
   } else if (path() === "/creators") {
+    const url=new URL(location.href);url.searchParams.set("lang",cn?"zh":"en");history.replaceState(null,"",url);
     void boot();
   } else reader(path() === "/research");
 };
+window.addEventListener("hashchange", () => { if (path() === "/creators") void boot(); });
 window.addEventListener("popstate", () => {
   const selected =
     works.find((w) => "/work/" + w.assetId === path()) || works[0];

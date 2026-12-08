@@ -2,6 +2,14 @@
 
 Suppose a colleague asks to use one of your Blender scenes. Agree on the intended use and how you want to be credited. If you have agreed a fee, keep those terms with your project agreement. The utilities here address one specific part of that exchange: identifying the version that actually made it into a later result.
 
+## Send a reply the creator can read
+
+Open [Write to a creator](https://renyuxin6666-tech.github.io/digbuild-recite/creators/?view=write). Select the generated motion receipt or the three JSON files from the Blender credit export below. Add your name or alias, what you made, and what the work saved you from rebuilding. If you have recorded usage for two runs of the same task and model, you can include their input-plus-output token counts. The creator sees these as borrower-reported. Someone who only tried the public effect can send a preview note. The desk counts derived results separately.
+
+Your browser signs the reply with its own device key. Send the link or download and send the reply file. The creator can open it on a different device, verify the signature and choose **Save to my desk**. Reimporting the same reply keeps one entry. The desk stays in that browser. Keep signed files for recovery. Anyone with a reply link can read its contents.
+
+A signature detects changes to the signed content. Names are declarations. A creator can compare the key fingerprint with a previously trusted one. The Huayan case links to a fixed revision of its historical development-ledger receipt. New replies carry a device signature. Token comparisons can inform an agreement on rewards. The product does not currently issue payouts.
+
 ## Before you hand it over
 
 From the repository root, point the helper to your project and select one file inside it. The title, authors and licence are your declarations. Pass `--author` again for each additional author. Use the licence that actually applies to your asset.

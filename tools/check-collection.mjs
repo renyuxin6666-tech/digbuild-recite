@@ -41,3 +41,17 @@ for (const r of motionRecords.outputs) {
   assert.equal(r.sourceSHA256,motionRecords.candidate.sha256);
 }
 for (const name of ['index.html','en.html','the-next-maker.mp4','poster.jpg','film-en.vtt','film-zh.vtt']) await file('docs/studio/'+name);
+
+const {replyTools} = await import('../docs/creator-reply.mjs');
+const {createValidator} = await import('../docs/board-validator.mjs');
+const defs = Object.fromEntries(await Promise.all(['reply','creative','handoff','takeover'].map(async name=>
+  [name,createValidator(await json('docs/board-'+name+'.json'))])));
+const replies = replyTools((name,type,value)=>value && defs[name].validate(type,value).ok);
+const {record: receiptPath, ...motionReceipt} = motionRecords.outputs[0];
+const work = await replies.fromRecords([motionReceipt]);
+const pair = await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify']);
+const signed = await replies.sign({format:'recite-creator-reply/v1',createdAt:new Date().toISOString(),
+  by:'Test borrower',outcome:'Acceptance fixture',message:'Test feedback',work},pair);
+assert.equal((await replies.verify(signed)).note.body.work.source,motionReceipt.sourceSHA256);
+signed.body.message='Changed';
+await assert.rejects(replies.verify(signed));
