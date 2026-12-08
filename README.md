@@ -1,6 +1,6 @@
 # DIGBUILD · ReCite
 
-ReCite lets Codex discover building-model declarations and register an exact local Blender version. The public showcase stores previews and metadata. Creators authorise and deliver model files separately.
+ReCite lets Codex discover building-model declarations and register an exact local Blender version. The public collection opens on a real 3D architectural study. Orbit, switch to a point view, or cut horizontally through the model. Select a detail to carry its normalized preview coordinates, source credit and version link into a Codex task. The exhibition uses reduced geometry, rendered covers and metadata. Creators authorise and deliver model files separately.
 
 ## Install in Codex
 
