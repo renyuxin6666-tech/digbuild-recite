@@ -371,8 +371,10 @@ async function select(w, push = false) {
     "Rotate " + title(w) + " with arrow keys, zoom with + or −.",
     "使用方向键旋转" + title(w) + "，使用加减键缩放。",
   );
-  $("credit").textContent =
-    t("Model by ", "模型作者 · ") + w.creatorLabel + " · " + w.licence;
+  const huayan = w.assetId === "huayan-mahavira";
+  $("credit").href = at(huayan ? "/cases/huayan/" + t("en.html", "") : "/creators/#record");
+  $("credit").textContent = t("Model by ", "模型作者 · ") + w.creatorLabel + " · " + w.licence
+    + (huayan ? t(" · Field case ↗", " · 双人接续 ↗") : "");
   $("notice").hidden = true;
   $("slice").value = 68;
   ready = false;
@@ -458,9 +460,9 @@ function buildExplore() {
       "你的 Agent 可以借用别人做好的模型。一次修改成功后，ReCite 把原作者和实际采用的版本留在这次工作的记录里。",
     ) +
     '</p></div><a href="' +
-    at("/creators/#record") +
+    at("/cases/huayan/" + t("en.html", "")) +
     '">' +
-    t("Follow one recorded edit", "看一次实际采用") +
+    t("Follow the Huayan handoff", "看华严寺双人接续") +
     " →</a></section>";
   try {
     viewer = new PointView(

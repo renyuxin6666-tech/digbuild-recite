@@ -2,7 +2,7 @@
 
 **Let an agent build on someone’s work and keep the creator in the credits.** A Blender model arrives with an author and a history. After another person edits it in Codex and hands over a new file, those details are easy to lose. ReCite carries the declared source, licence and file version through the edit and into a record of what the new work used.
 
-[Explore the 3D collection](https://renyuxin6666-tech.github.io/digbuild-recite/) · [For creators](https://renyuxin6666-tech.github.io/digbuild-recite/creators/) · [Run the example](examples/first-reuse/) · [中文](README.zh-CN.md)
+[Explore the 3D collection](https://renyuxin6666-tech.github.io/digbuild-recite/) · [Walk through the Huayan handoff](https://renyuxin6666-tech.github.io/digbuild-recite/cases/huayan/en.html) · [For creators](https://renyuxin6666-tech.github.io/digbuild-recite/creators/) · [Run the example](examples/first-reuse/) · [中文](README.zh-CN.md)
 
 [![The interactive ReCite collection showing the Yingxian timber pagoda and the building selector](media/collection.jpg)](https://renyuxin6666-tech.github.io/digbuild-recite/work/yingxian-pagoda/)
 

@@ -23,3 +23,9 @@ for(const name of ['handoff.json','adoption.json','provenance.json','credit.txt'
 }
 for(const page of ['install','research','creators']) await file('docs/'+page+'/index.html');
 console.log('Verified both 3D layers and handoffs for '+works.length+' works, plus the creator example and public entry points.');
+
+for (const name of ['measurements.json', 'return.json', 'author.json']) {
+  assert.deepEqual(await file('examples/huayan-handoff/evidence/' + name), await file('docs/cases/huayan/evidence/' + name));
+}
+for (const name of ['index.html', 'en.html', 'case.css']) await file('docs/cases/huayan/' + name);
+await import('../examples/huayan-handoff/verify.mjs');

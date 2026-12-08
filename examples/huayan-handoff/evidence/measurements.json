@@ -1,0 +1,147 @@
+{
+  "models": {
+    "source": {
+      "sha256": "sha256:7f006967dee15ea0baded23cb9216ff34dc15d677254ab0ddf2d2afe496e7b40",
+      "topology": {
+        "vertices": 8,
+        "faces": 6,
+        "edges": 12
+      },
+      "rings": [
+        {
+          "localZ": -0.7,
+          "x": [
+            -20.0,
+            20.0
+          ],
+          "y": [
+            -3.5,
+            3.5
+          ]
+        },
+        {
+          "localZ": 0.7,
+          "x": [
+            -20.0,
+            20.0
+          ],
+          "y": [
+            -3.5,
+            3.5
+          ]
+        }
+      ],
+      "materialSignature": "sha256:a375ba958e96c19e5f886a4ed7e03baf557780c3f89253badff986e09b92d0f3",
+      "otherObjects": {
+        "count": 9671,
+        "signature": "sha256:25eda147ffcf4b934f328629a5e3df592c4c097cbdb5496055ff4607b4c736a5"
+      },
+      "geometryReceiptSHA256": "ce6c17ca98176d2fc1ea94c7aa9b7de2b2422a588429c6c3033d4291c5b76c49",
+      "profileReceiptSHA256": "7bee687b790d9dc342211c48d95f43b65e3ed11365b8f427f7c225d63e5adde5"
+    },
+    "returned": {
+      "sha256": "sha256:c243ad151704d4eb63fe0e5c10e7d18ea91f08e74d7e7a744bf2827d17a7e06c",
+      "topology": {
+        "vertices": 28,
+        "faces": 26,
+        "edges": 52
+      },
+      "rings": [
+        {
+          "localZ": -0.7,
+          "x": [
+            -20.0,
+            20.0
+          ],
+          "y": [
+            -3.5,
+            3.5
+          ]
+        },
+        {
+          "localZ": -0.56,
+          "x": [
+            -20.0,
+            20.0
+          ],
+          "y": [
+            -3.5,
+            3.5
+          ]
+        },
+        {
+          "localZ": -0.476,
+          "x": [
+            -19.799999237060547,
+            19.799999237060547
+          ],
+          "y": [
+            -3.299999952316284,
+            3.299999952316284
+          ]
+        },
+        {
+          "localZ": -0.35,
+          "x": [
+            -19.799999237060547,
+            19.799999237060547
+          ],
+          "y": [
+            -3.299999952316284,
+            3.299999952316284
+          ]
+        },
+        {
+          "localZ": 0.35,
+          "x": [
+            -19.799999237060547,
+            19.799999237060547
+          ],
+          "y": [
+            -3.299999952316284,
+            3.299999952316284
+          ]
+        },
+        {
+          "localZ": 0.476,
+          "x": [
+            -20.0,
+            20.0
+          ],
+          "y": [
+            -3.5,
+            3.5
+          ]
+        },
+        {
+          "localZ": 0.7,
+          "x": [
+            -20.0,
+            20.0
+          ],
+          "y": [
+            -3.5,
+            3.5
+          ]
+        }
+      ],
+      "materialSignature": "sha256:a375ba958e96c19e5f886a4ed7e03baf557780c3f89253badff986e09b92d0f3",
+      "otherObjects": {
+        "count": 9671,
+        "signature": "sha256:25eda147ffcf4b934f328629a5e3df592c4c097cbdb5496055ff4607b4c736a5"
+      },
+      "geometryReceiptSHA256": "1d556e460903897e26ac098ded9e962d5af25dca3d1a2dd1ad62fc8f64220dfb",
+      "profileReceiptSHA256": "e9f2c5b8958f58b8a5b12f889ed29b90e4fb93e39123232c3564bec2f19a4513"
+    }
+  },
+  "worldBaseArea": 280.0,
+  "worldTopArea": 280.0,
+  "measuredMidInset": [
+    0.20000076293945312,
+    0.20000076293945312,
+    0.20000004768371582,
+    0.20000004768371582
+  ],
+  "tolerance": 4e-05,
+  "capReceiptSHA256": "fcaa3ed8b8ada457b4930f1127106413c665e695e28b224d1cb53cbdbb3c9d21"
+}

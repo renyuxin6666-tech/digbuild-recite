@@ -2,7 +2,7 @@
 
 **让别人的 Agent 用上你的作品，也让下一份成果说得清你的贡献。** 一座建筑已经有人建好了。下一个人只想改一扇门，理应能从现有模型接着做。等新文件交到第三个人手上，最初的建模者也应该有据可查。ReCite 把作者声明、许可和具体版本带进 Codex 的工作过程，在修改成功后记录这次采用。
 
-[探索 13 座建筑](https://renyuxin6666-tech.github.io/digbuild-recite/) · [创作者入口](https://renyuxin6666-tech.github.io/digbuild-recite/creators/) · [跑一次实例](guides/first-reuse.zh-CN.md) · [English](README.md)
+[探索 13 座建筑](https://renyuxin6666-tech.github.io/digbuild-recite/) · [走一遍华严寺双人接续](https://renyuxin6666-tech.github.io/digbuild-recite/cases/huayan/) · [创作者入口](https://renyuxin6666-tech.github.io/digbuild-recite/creators/) · [跑一次实例](guides/first-reuse.zh-CN.md) · [English](README.md)
 
 [![应县木塔三维预览和建筑选择栏](media/collection.jpg)](https://renyuxin6666-tech.github.io/digbuild-recite/work/yingxian-pagoda/)
 

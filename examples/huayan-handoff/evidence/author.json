@@ -1,0 +1,29 @@
+{
+  "referenceId": "sha256:5e86f77b7f1d1d89c67a0a2a374d4c976eab0b68f4e1ecd5b3010b4e6d8a8b35",
+  "resultModelSHA256": "sha256:c243ad151704d4eb63fe0e5c10e7d18ea91f08e74d7e7a744bf2827d17a7e06c",
+  "matchingReferences": 1,
+  "geometry": {
+    "vertices": [
+      8,
+      28
+    ],
+    "faces": [
+      6,
+      26
+    ],
+    "matchingOtherObjects": 9671,
+    "engine": "5.0.1",
+    "checkedAtOnScreen": "2026/11/19 13:08:46",
+    "timezone": "Asia/Shanghai"
+  },
+  "developmentLedger": {
+    "blockNumber": 14,
+    "txId": "6d9474ff709ed28af2274998cff07ce2672cc034a28f3ae6dc19d1e3c775e5d4",
+    "validationCode": "VALID",
+    "endorsingMsps": [
+      "Org1MSP",
+      "Org2MSP"
+    ]
+  },
+  "screenComparisonReceiptSHA256": "d86539076039a5e8706ad5dd222f707d412c89c44547badf6bcda19d76063afa"
+}

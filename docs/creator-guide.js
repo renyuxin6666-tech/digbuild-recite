@@ -6,7 +6,8 @@ export async function showCreatorGuide({ element, t, at, github }) {
       <div class="region">${t("For creators", "给创作者")}</div>
       <h1>${t("When another agent builds on your work.", "当别人的 Agent 用上了你的作品。")}</h1>
       <p>${t("You hand over a finished model. Someone moves a door and delivers a new file. When that file changes hands again, how will anyone know where it started?", "你把做完的模型交给别人。对方用 Codex 挪了一扇门，交付了一个新文件。等这个文件再转手，谁还知道最初的模型是你做的？")}</p>
-      <a class="cta" href="#record">${t("Follow one edit", "看一次实际采用")} ↓</a>
+      <a class="cta" href="${at("/cases/huayan/" + t("en.html",""))}">${t("Inside the Huayan handoff", "走一遍华严寺双人接续")} ↗</a>
+      <a href="#record">${t("Follow one edit", "看一次实际采用")} ↓</a>
     </header>
     <section class="creator-record" id="record" aria-labelledby="record-title">
       <div class="record-story"><div class="micro">${t("Blender example · synthetic scene", "Blender 实例 · 合成场景")}</div>

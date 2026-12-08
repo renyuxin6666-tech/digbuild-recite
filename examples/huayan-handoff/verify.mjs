@@ -1,0 +1,25 @@
+// Cross-check three public extracts from the November 2026 return. No private project needed.
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+const read = async (name) => JSON.parse(await readFile(new URL('./evidence/' + name + '.json', import.meta.url), 'utf8'));
+const [measure, ret, author] = await Promise.all(['measurements', 'return', 'author'].map(read));
+const { source, returned } = measure.models;
+assert.equal(source.sha256, ret.delivery.sourceMember);
+assert.notEqual(source.sha256, returned.sha256);
+for (const id of [ret.delivery.resultMember, ret.modelDigestReportedInsideBEvidence, ret.aOpenedModelSHA256Recomputed, ret.signedModelMemberDigest, author.resultModelSHA256]) assert.equal(id, returned.sha256);
+assert.equal(author.referenceId, ret.referenceId);
+assert.equal(ret.bEvidenceFileSHA256, ret.websiteFeedbackEvidenceDigest);
+assert.deepEqual(source.otherObjects, returned.otherObjects);
+assert.equal(returned.otherObjects.count, author.geometry.matchingOtherObjects);
+assert.equal(source.materialSignature, returned.materialSignature);
+for (const key of ['faces', 'vertices']) assert.deepEqual(author.geometry[key], [source.topology[key], returned.topology[key]]);
+assert.equal(source.rings.length, 2);
+assert.equal(returned.rings.length, 7);
+assert.equal(ret.uniqueExactReferences, 1);
+assert.equal(author.matchingReferences, 1);
+assert.equal(author.developmentLedger.validationCode, 'VALID');
+assert.equal(author.developmentLedger.blockNumber, 14);
+assert.ok(measure.measuredMidInset.every(v => Math.abs(v - 0.2) <= measure.tolerance));
+console.log('Huayan return matched across the delivery, measured model and author view.');
+console.log('Altar: 2 → 7 rings. Matching other objects:', returned.otherObjects.count);
+console.log('One reference:', author.referenceId, '\nDevelopment ledger block:', author.developmentLedger.blockNumber);

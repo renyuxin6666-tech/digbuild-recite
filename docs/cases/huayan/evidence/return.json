@@ -1,0 +1,18 @@
+{
+  "referenceId": "sha256:5e86f77b7f1d1d89c67a0a2a374d4c976eab0b68f4e1ecd5b3010b4e6d8a8b35",
+  "modelDigestReportedInsideBEvidence": "sha256:c243ad151704d4eb63fe0e5c10e7d18ea91f08e74d7e7a744bf2827d17a7e06c",
+  "aOpenedModelSHA256Recomputed": "sha256:c243ad151704d4eb63fe0e5c10e7d18ea91f08e74d7e7a744bf2827d17a7e06c",
+  "signedModelMemberDigest": "sha256:c243ad151704d4eb63fe0e5c10e7d18ea91f08e74d7e7a744bf2827d17a7e06c",
+  "bEvidenceFileSHA256": "sha256:ee98816910b3e0d393638fdf17307497a8db3d455108d2a1fb67489c47b9fc65",
+  "websiteFeedbackEvidenceDigest": "sha256:ee98816910b3e0d393638fdf17307497a8db3d455108d2a1fb67489c47b9fc65",
+  "uniqueExactReferences": 1,
+  "comparisonReceiptSHA256": "ef9a21ede2f94149ce5037c8f718bb4c5395fbbca59f36c957bd228f9fd79ab5",
+  "delivery": {
+    "sourceMember": "sha256:7f006967dee15ea0baded23cb9216ff34dc15d677254ab0ddf2d2afe496e7b40",
+    "resultMember": "sha256:c243ad151704d4eb63fe0e5c10e7d18ea91f08e74d7e7a744bf2827d17a7e06c",
+    "fileCount": 4,
+    "totalBytes": 18866566,
+    "license": "CC-BY-4.0"
+  },
+  "deliveryReceiptSHA256": "44ffee551c1031e86890e3112234c0283977137236bb50d3e19db102b5409895"
+}
