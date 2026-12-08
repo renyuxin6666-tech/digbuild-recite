@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "recite-client/v0",
+  "$comment": "Local ReCite client contract. Registration is private, licence is a declaration, local verification is not a ledger anchor or a public adoption. Evidence is produced by controlled adapters only.",
+  "$defs": {
+    "id": {"type":"string","pattern":"^[a-z][a-z0-9._:-]{1,199}$"},
+    "sha": {"type":"string","pattern":"^sha256:[a-f0-9]{64}$"},
+    "time": {"type":"string","minLength":20,"maxLength":40},
+    "environment": {
+      "type":["object","null"],"additionalProperties":false,
+      "required":["runtime","clientVersion","probeImplementationDigest","evidenceLevel"],
+      "properties":{"runtime":{"type":"object"},"clientVersion":{"const":"recite-client/0.1"},"probeImplementationDigest":{"$ref":"#/$defs/sha"},"evidenceLevel":{"enum":["local_runtime","injected_test"]}}
+    },
+    "operation": {
+      "type":"object","additionalProperties":false,"required":["kind","objectName","location"],
+      "properties": {
+        "kind":{"const":"set_object_location"},
+        "objectName":{"type":"string","minLength":1,"maxLength":200},
+        "location":{"type":"array","minItems":3,"maxItems":3,"items":{"type":"number","minimum":-1000000,"maximum":1000000}}
+      }
+    },
+    "asset": {
+      "type":"object","additionalProperties":false,
+      "required":["assetId","version","file","title","creator","license","licenseStatus","state","digest","bytes","registeredAt"],
+      "properties": {
+        "assetId":{"$ref":"#/$defs/id"},"version":{"$ref":"#/$defs/id"},
+        "file":{"type":"string","minLength":1,"maxLength":400},"title":{"type":"string","minLength":1,"maxLength":200},
+        "creator":{"type":"string","minLength":1,"maxLength":200},"license":{"type":"string","minLength":1,"maxLength":100},
+        "licenseStatus":{"const":"declared_not_independently_verified"},"state":{"const":"local_registered"},
+        "digest":{"$ref":"#/$defs/sha"},"bytes":{"type":"integer","minimum":1,"maximum":268435456},"registeredAt":{"$ref":"#/$defs/time"},
+        "webSource":{"type":"object","additionalProperties":false,"required":["trust","fileMatch","handoffDigest","handoff"],"properties":{"trust":{"const":"handoff_declared"},"fileMatch":{"const":"sha256_size_matched"},"handoffDigest":{"$ref":"#/$defs/sha"},"handoff":{"type":"object"}}}
+      }
+    },
+    "check": {
+      "type":"object","additionalProperties":false,
+      "required":["checkId","assetId","assetDigest","sourceVersion","operation","additionalRequirements","budgetSeconds","environment","checkpoint","inspection","requirements","evidence","judgmentSet","probePlan","verdict","limitations","createdAt","evidenceLevel"],
+      "properties": {
+        "checkId":{"$ref":"#/$defs/id"},"assetId":{"$ref":"#/$defs/id"},"assetDigest":{"$ref":"#/$defs/sha"},"sourceVersion":{"$ref":"#/$defs/id"},
+        "operation":{"$ref":"#/$defs/operation"},"additionalRequirements":{"type":"array","maxItems":20,"items":{"type":"string","minLength":1,"maxLength":2000}},
+        "budgetSeconds":{"type":"number","minimum":0,"maximum":120},"environment":{"$ref":"#/$defs/environment"},
+        "checkpoint":{"type":["string","null"],"pattern":"^sha256:[a-f0-9]{64}$"},"inspection":{"type":["object","null"]},
+        "requirements":{"type":"object"},"evidence":{"type":"array","items":{"type":"object"}},"judgmentSet":{"type":"object"},"probePlan":{"type":"object"},
+        "verdict":{"enum":["eligible","rejected","unknown"]},"limitations":{"type":"array","items":{"type":"string"}},
+        "createdAt":{"$ref":"#/$defs/time"},"evidenceLevel":{"enum":["local_runtime","injected_test"]}
+      }
+    },
+    "unit": {
+      "type":"object","additionalProperties":false,
+      "required":["unitId","checkId","assetId","sourceVersion","sourceAsset","operation","state","localStatus","ledgerStatus","workingFile","outputFile","credential","stagingReceipt","events","adoption","provenance","effectiveReferenceCount","error","createdAt","updatedAt","evidenceLevel"],
+      "properties": {
+        "unitId":{"$ref":"#/$defs/id"},"checkId":{"$ref":"#/$defs/id"},"assetId":{"$ref":"#/$defs/id"},"sourceVersion":{"$ref":"#/$defs/id"},"sourceAsset":{"$ref":"#/$defs/asset"},"operation":{"$ref":"#/$defs/operation"},
+        "state":{"enum":["acquired","executing","accepted","rejected","interrupted"]},
+        "localStatus":{"enum":["staged_verified","local_verified","not_verified"]},"ledgerStatus":{"const":"not_configured"},
+        "workingFile":{"type":"string","minLength":1},"outputFile":{"type":["string","null"]},
+        "credential":{"type":"object"},"stagingReceipt":{"type":"object"},"events":{"type":"array","items":{"type":"object"}},
+        "adoption":{"type":["object","null"]},"provenance":{"type":["object","null"]},"effectiveReferenceCount":{"type":"integer","minimum":0,"maximum":1},
+        "error":{"type":["string","null"]},"createdAt":{"$ref":"#/$defs/time"},"updatedAt":{"$ref":"#/$defs/time"},
+        "evidenceLevel":{"enum":["local_runtime","injected_test"]}
+      }
+    },
+    "state": {
+      "type":"object","additionalProperties":false,"required":["schema","revision","assets","checks","units"],
+      "properties": {
+        "schema":{"const":"recite-client-store/v0"},"revision":{"type":"integer","minimum":0},
+        "assets":{"type":"array","items":{"$ref":"#/$defs/asset"}},
+        "checks":{"type":"array","items":{"$ref":"#/$defs/check"}},
+        "units":{"type":"array","items":{"$ref":"#/$defs/unit"}}
+      }
+    }
+  }
+}

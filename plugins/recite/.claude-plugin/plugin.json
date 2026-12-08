@@ -1,0 +1,7 @@
+{
+  "name": "recite",
+  "version": "0.2.1",
+  "description": "Use a local Blender model through scoped checks, verified acquisition and a recorded object-location edit.",
+  "author": { "name": "DIGBUILD" },
+  "mcpServers": "./mcp/claude.json"
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>ReCite · DIGBUILD 本地工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#works" aria-label="DIGBUILD ReCite 我的作品">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><strong>DIGBUILD</strong><small>ReCite</small></span>
+      </a>
+      <p class="workspace-label">本地工作台</p>
+      <nav class="navigation" aria-label="工作台导航">
+        <button type="button" class="nav-item active" data-view="works" aria-current="page"><span aria-hidden="true">▦</span> 我的作品 <b id="assets-count">—</b></button>
+        <button type="button" class="nav-item" data-view="continue"><span aria-hidden="true">↗</span> 继续创作</button>
+        <button type="button" class="nav-item" data-view="records"><span aria-hidden="true">◎</span> 来源与记录 <b id="records-count">—</b></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="privacy-dot" aria-hidden="true"></span>
+        <p>文件留在本地<small>当前工作台仅管理所选项目</small></p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <span class="breadcrumb">DIGBUILD <span>/</span> ReCite</span>
+        <div class="runtime-status"><span id="connection-dot" class="status-dot"></span><span id="connection-status">正在连接</span><button id="refresh" class="icon-button" type="button" aria-label="刷新本地状态" title="刷新">↻</button></div>
+      </header>
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <div id="connection-error" class="error-panel" role="alert" hidden></div>
+
+      <section id="view-works" class="view" aria-labelledby="works-heading">
+        <div class="page-heading"><div><p class="eyebrow">YOUR CREATIVE ASSETS</p><h1 id="works-heading">从已有作品，继续创作。</h1><p class="intro">登记一个可编辑的模型，让下一次修改从清楚的来源开始。</p></div><button id="show-register" class="button primary" type="button">＋ 登记作品</button></div>
+        <div class="context-strip"><span>项目目录</span><code id="project-root">读取中…</code><span class="pill subtle">仅本地 · 未公开</span></div>
+
+        <section id="register-panel" class="panel register-panel" aria-labelledby="register-heading" hidden>
+          <div class="panel-heading"><div><h2 id="register-heading">登记本地作品</h2><p>填入项目内的文件路径。登记不会上传文件或公开作品。</p></div><button id="close-register" class="icon-button" type="button" aria-label="关闭登记表单">×</button></div>
+          <form id="register-form">
+            <fieldset>
+              <div class="form-grid">
+                <label class="span-two">Blender 文件路径<input id="asset-file" name="file" type="text" required maxlength="400" placeholder="例如 models/house.blend" autocomplete="off" spellcheck="false"><small>相对于上方项目目录，文件需已在该项目中。</small></label>
+                <label>作品名称<input id="asset-title" name="title" type="text" required maxlength="200" placeholder="例如 庭院住宅"></label>
+                <label>创作者<input id="asset-creator" name="creator" type="text" required maxlength="200" placeholder="填写来源署名"></label>
+                <label class="span-two">许可声明<input id="asset-license" name="license" type="text" required maxlength="100" placeholder="例如 CC-BY-4.0" autocomplete="off"><small>填写你已确认适用的许可。登记的声明不等于许可已被独立核验。</small></label>
+              </div>
+              <div class="form-actions"><span class="form-note">不会浏览或导入项目以外的文件。</span><button class="button primary" type="submit">登记到本地作品</button></div>
+            </fieldset>
+          </form>
+        </section>
+
+        <div class="section-heading"><h2>我的作品</h2><span id="works-summary" class="muted">正在读取…</span></div>
+        <div id="assets-grid" class="asset-grid" aria-live="polite"></div>
+        <div id="assets-empty" class="empty-state" hidden><div class="empty-mark" aria-hidden="true">◇</div><h2>让第一个作品成为起点</h2><p>准备好项目内的 .blend 文件，登记它的名称、创作者与许可。<br>之后可以检查一项修改，并保留来源和结果记录。</p><button id="empty-register" class="button primary" type="button">登记第一个作品</button></div>
+      </section>
+
+      <section id="view-continue" class="view" aria-labelledby="continue-heading" hidden>
+        <div class="page-heading"><div><p class="eyebrow">CONTINUE WITH EVIDENCE</p><h1 id="continue-heading">从一次具体的修改开始。</h1><p class="intro">检查条件，获取独立副本，再修改并验证结果。</p></div></div>
+        <ol id="steps" class="steps" aria-label="接续步骤"><li data-step="check" class="current"><span>1</span>检查条件</li><li data-step="acquire"><span>2</span>获取副本</li><li data-step="execute"><span>3</span>执行修改</li><li data-step="result"><span>4</span>验证结果</li></ol>
+        <div class="continue-layout">
+          <section class="panel task-panel" aria-labelledby="task-heading"><div class="panel-heading"><div><h2 id="task-heading">这次想修改什么</h2><p>当前支持移动一个对象的位置。</p></div></div>
+            <form id="task-form"><fieldset><label>来源作品<select id="task-asset" name="assetId" required><option value="">请先登记一个作品</option></select></label><label>对象名称<input id="object-name" name="objectName" type="text" required placeholder="Blender 中的准确对象名" autocomplete="off" spellcheck="false"></label><label>目标位置 <small>使用 Blender 场景单位</small></label><div class="coordinates"><label>X<input id="location-x" type="number" step="any" value="0" required></label><label>Y<input id="location-y" type="number" step="any" value="0" required></label><label>Z<input id="location-z" type="number" step="any" value="0" required></label></div><details class="optional"><summary>额外要求</summary><label class="sr-only" for="additional-requirements">额外要求，每行一条</label><textarea id="additional-requirements" rows="3" placeholder="每行一条。不支持验证的要求会保留为未知。"></textarea></details><button id="check-button" class="button primary full-width" type="submit">检查能否继续</button></fieldset></form>
+          </section>
+          <section id="task-progress" class="panel progress-panel" aria-labelledby="progress-heading"><div class="panel-heading"><div><h2 id="progress-heading">接续状态</h2><p id="progress-subtitle">开始前，先确认模型能完成这项修改。</p></div><span id="verdict-badge" class="pill subtle">尚未检查</span></div><div id="progress-content" class="progress-content"><div class="waiting-state"><span aria-hidden="true">↗</span><p>选择一个作品，写下具体修改。<br>条件和结果会显示在这里。</p></div></div><div id="next-action" class="next-action" hidden><button id="acquire-button" class="button primary full-width" type="button" hidden>获取已检查的副本</button><button id="execute-button" class="button primary full-width" type="button" hidden>执行修改并验证</button></div></section>
+        </div>
+      </section>
+
+      <section id="view-records" class="view" aria-labelledby="records-heading" hidden>
+        <div class="page-heading"><div><p class="eyebrow">TRACE THE WORK</p><h1 id="records-heading">每次继续，都有来处。</h1><p class="intro">查看本地操作、验证结果与来源。只有通过检查的实际采用才会计入本地引用。</p></div><span class="pill subtle">仅本地记录</span></div>
+        <div class="record-explanation"><span aria-hidden="true">◎</span><p>本地验证、账本确认与公开发布是不同状态。这里如实显示每条记录的进展。</p></div>
+        <div id="records-list" class="records-list" aria-live="polite"></div>
+        <div id="records-empty" class="empty-state" hidden><div class="empty-mark" aria-hidden="true">◎</div><h2>这里将留下接续的足迹</h2><p>获取一个已检查的副本后，就会产生第一条记录。<br>仅登记或检查作品不会产生采用。</p><button id="start-continuing" class="button secondary" type="button">开始一次接续</button></div>
+      </section>
+
+      <footer class="footer"><span>ReCite · 让创作可以接续</span><span id="footer-state">本地工作台</span></footer>
+    </main>
+  </div>
+</body>
+</html>

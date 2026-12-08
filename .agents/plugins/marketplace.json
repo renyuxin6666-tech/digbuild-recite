@@ -1,0 +1,20 @@
+{
+  "name": "digbuild-recite-public",
+  "interface": {
+    "displayName": "DIGBUILD · ReCite 预览"
+  },
+  "plugins": [
+    {
+      "name": "recite",
+      "source": {
+        "source": "local",
+        "path": "./plugins/recite"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

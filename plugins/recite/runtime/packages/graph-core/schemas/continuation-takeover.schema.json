@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "continuation-takeover.schema.json",
+  "$comment": "R1–R7 contract for agent continuation of editable assets (patent draft F1–F8, paper-1 RQ1–RQ3). Planned mechanism, local/private only until the patent filing; nothing here means 'verified' by itself. A claim never yields TRUE; a takeover credential is only issued when every hard condition is TRUE; a working copy is 'ready' only after staged re-verification; an adoption is 'accepted' only after a verifier binds it to a takeover credential. Digest order avoids cycles: output → manifest → version id → adoption credential → link index.",
+  "$ref": "#/$defs/requirements",
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]{0,199}$" },
+    "time": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$" },
+    "version": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$" },
+    "predicate": {
+      "enum": ["importable", "object_editable", "native_controller_present", "dependency_closure_complete", "units_verified", "license_permits", "env_compatible", "checkpoint_matches", "ifc_entity_present", "storey_parametric", "buildable", "tests_pass"]
+    },
+    "params": {
+      "type": "object",
+      "additionalProperties": { "type": ["string", "number", "boolean"] }
+    },
+    "probeRef": {
+      "type": "object", "additionalProperties": false, "required": ["probeId", "version"],
+      "properties": { "probeId": { "$ref": "#/$defs/id" }, "version": { "$ref": "#/$defs/version" } }
+    },
+    "componentRef": {
+      "type": "object", "additionalProperties": false, "required": ["componentId", "digest"],
+      "properties": { "componentId": { "$ref": "#/$defs/id" }, "digest": { "$ref": "#/$defs/sha256" } }
+    },
+    "fieldRef": {
+      "type": "object", "additionalProperties": false, "required": ["field", "digest"],
+      "properties": { "field": { "type": "string", "pattern": "^[A-Za-z0-9_.:/-]{1,200}$" }, "digest": { "$ref": "#/$defs/sha256" } }
+    },
+    "supportSet": {
+      "type": "object", "additionalProperties": false,
+      "required": ["components", "checkpointFields", "environmentFields", "probes", "completeness"],
+      "properties": {
+        "components": { "type": "array", "items": { "$ref": "#/$defs/componentRef" } },
+        "checkpointFields": { "type": "array", "items": { "$ref": "#/$defs/fieldRef" } },
+        "environmentFields": { "type": "array", "items": { "$ref": "#/$defs/fieldRef" } },
+        "probes": { "type": "array", "items": { "$ref": "#/$defs/probeRef" } },
+        "completeness": { "enum": ["complete", "partial", "unknown"] }
+      }
+    },
+    "condition": {
+      "type": "object", "additionalProperties": false,
+      "required": ["predicate", "params", "hard", "ruleVersion", "supportSet", "conditionKey"],
+      "properties": {
+        "predicate": { "$ref": "#/$defs/predicate" },
+        "params": { "$ref": "#/$defs/params" },
+        "hard": { "type": "boolean" },
+        "ruleVersion": { "$ref": "#/$defs/version" },
+        "supportSet": { "$ref": "#/$defs/supportSet" },
+        "conditionKey": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "unsupportedRequirement": {
+      "type": "object", "additionalProperties": false, "required": ["textDigest", "hard", "reason"],
+      "properties": {
+        "textDigest": { "$ref": "#/$defs/sha256" },
+        "hard": { "type": "boolean" },
+        "reason": { "enum": ["no_predicate", "ambiguous", "out_of_scope"] }
+      }
+    },
+    "requirements": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "taskDigest", "ruleVersion", "conditions", "unsupported"],
+      "properties": {
+        "schema": { "const": "continuation-requirements/v0" },
+        "taskDigest": { "$ref": "#/$defs/sha256" },
+        "ruleVersion": { "$ref": "#/$defs/version" },
+        "conditions": { "type": "array", "items": { "$ref": "#/$defs/condition" } },
+        "unsupported": { "type": "array", "items": { "$ref": "#/$defs/unsupportedRequirement" } }
+      }
+    },
+    "evidenceScope": {
+      "type": "object", "additionalProperties": false, "required": ["supportDigest"],
+      "properties": { "supportDigest": { "$ref": "#/$defs/sha256" } }
+    },
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["evidenceId", "conditionKey", "kind", "probe", "scope", "outcome", "resultDigest", "verifier", "observedAt"],
+      "properties": {
+        "evidenceId": { "$ref": "#/$defs/id" },
+        "conditionKey": { "$ref": "#/$defs/sha256" },
+        "kind": { "enum": ["probe", "claim"] },
+        "probe": { "type": ["object", "null"], "additionalProperties": false, "required": ["probeId", "version"],
+          "properties": { "probeId": { "$ref": "#/$defs/id" }, "version": { "$ref": "#/$defs/version" } } },
+        "scope": { "$ref": "#/$defs/evidenceScope" },
+        "outcome": { "enum": ["holds", "fails", "inconclusive"] },
+        "resultDigest": { "$ref": "#/$defs/sha256" },
+        "verifier": { "$ref": "#/$defs/id" },
+        "observedAt": { "$ref": "#/$defs/time" }
+      }
+    },
+    "judgment": {
+      "type": "object", "additionalProperties": false, "required": ["conditionKey", "hard", "value", "reason", "evidenceIds"],
+      "properties": {
+        "conditionKey": { "$ref": "#/$defs/sha256" },
+        "hard": { "type": "boolean" },
+        "value": { "enum": ["TRUE", "FALSE", "UNKNOWN"] },
+        "reason": { "enum": ["probe_holds", "probe_fails", "no_applicable_evidence", "claim_only", "scope_mismatch", "support_incomplete", "inconclusive", "conflicting_evidence", "unsupported_requirement"] },
+        "evidenceIds": { "type": "array", "items": { "$ref": "#/$defs/id" } }
+      }
+    },
+    "judgmentSet": {
+      "type": "object", "additionalProperties": false, "required": ["schema", "requirementsDigest", "judgments", "verdict"],
+      "properties": {
+        "schema": { "const": "continuation-judgments/v0" },
+        "requirementsDigest": { "$ref": "#/$defs/sha256" },
+        "judgments": { "type": "array", "items": { "$ref": "#/$defs/judgment" } },
+        "verdict": { "enum": ["eligible", "rejected", "unknown"] }
+      }
+    },
+    "probeCatalogEntry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["probeId", "version", "implementationDigest", "covers", "preconditions", "input", "cost"],
+      "properties": {
+        "probeId": { "$ref": "#/$defs/id" },
+        "version": { "$ref": "#/$defs/version" },
+        "implementationDigest": { "$ref": "#/$defs/sha256" },
+        "covers": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/predicate" } },
+        "preconditions": { "type": "array", "items": { "$ref": "#/$defs/predicate" } },
+        "input": { "type": "object", "additionalProperties": false, "required": ["kind", "key"],
+          "properties": { "kind": { "enum": ["header", "whole_file", "dependencies", "metadata"] }, "key": { "$ref": "#/$defs/id" } } },
+        "cost": { "type": "object", "additionalProperties": false, "required": ["bytes", "seconds"],
+          "properties": { "bytes": { "type": "integer", "minimum": 0 }, "seconds": { "type": "number", "minimum": 0 } } }
+      }
+    },
+    "probePlan": {
+      "type": "object", "additionalProperties": false, "required": ["schema", "budget", "steps", "uncovered", "stopReason"],
+      "properties": {
+        "schema": { "const": "continuation-probe-plan/v0" },
+        "budget": { "type": "object", "additionalProperties": false, "required": ["bytes", "seconds"],
+          "properties": { "bytes": { "type": "integer", "minimum": 0 }, "seconds": { "type": "number", "minimum": 0 } } },
+        "steps": { "type": "array", "items": { "type": "object", "additionalProperties": false,
+          "required": ["probeId", "version", "covers", "marginalBytes", "marginalSeconds"],
+          "properties": {
+            "probeId": { "$ref": "#/$defs/id" }, "version": { "$ref": "#/$defs/version" },
+            "covers": { "type": "array", "items": { "$ref": "#/$defs/sha256" } },
+            "marginalBytes": { "type": "integer", "minimum": 0 }, "marginalSeconds": { "type": "number", "minimum": 0 } } } },
+        "uncovered": { "type": "array", "items": { "$ref": "#/$defs/sha256" } },
+        "stopReason": { "enum": ["covered", "budget_exhausted", "no_applicable_probe", "nothing_unknown"] }
+      }
+    },
+    "closureEntry": {
+      "type": "object", "additionalProperties": false, "required": ["path", "digest", "bytes"],
+      "properties": {
+        "path": { "type": "string", "pattern": "^(?!/)(?!.*\\.\\.)[A-Za-z0-9_./ -]{1,240}$" },
+        "digest": { "$ref": "#/$defs/sha256" },
+        "bytes": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "selection": {
+      "type": "object", "additionalProperties": false, "required": ["assetId", "version", "closure", "checkpointDigest"],
+      "properties": {
+        "assetId": { "$ref": "#/$defs/id" },
+        "version": { "$ref": "#/$defs/id" },
+        "closure": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/closureEntry" } },
+        "checkpointDigest": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "takeoverCredential": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "credentialId", "requirementsDigest", "judgmentsDigest", "selection", "selectionDigest", "environmentDigest", "evidenceSetDigest", "authorizationDigest", "judgeVersion", "issuedAt"],
+      "properties": {
+        "schema": { "const": "continuation-takeover-credential/v0" },
+        "credentialId": { "type": "string", "pattern": "^takeover-[a-f0-9]{64}$" },
+        "requirementsDigest": { "$ref": "#/$defs/sha256" },
+        "judgmentsDigest": { "$ref": "#/$defs/sha256" },
+        "selection": { "$ref": "#/$defs/selection" },
+        "selectionDigest": { "$ref": "#/$defs/sha256" },
+        "environmentDigest": { "$ref": "#/$defs/sha256" },
+        "evidenceSetDigest": { "$ref": "#/$defs/sha256" },
+        "authorizationDigest": { "$ref": "#/$defs/sha256" },
+        "judgeVersion": { "$ref": "#/$defs/version" },
+        "issuedAt": { "$ref": "#/$defs/time" }
+      }
+    },
+    "stagingCheck": {
+      "type": "object", "additionalProperties": false, "required": ["field", "ok"],
+      "properties": {
+        "field": { "enum": ["credential", "closure_member", "closure_extra", "closure_digest", "checkpoint", "environment", "authorization"] },
+        "path": { "type": "string" },
+        "ok": { "type": "boolean" }
+      }
+    },
+    "stagingReceipt": {
+      "type": "object", "additionalProperties": false, "required": ["schema", "credentialId", "state", "failure", "checks", "workingCopy"],
+      "properties": {
+        "schema": { "const": "continuation-staging-receipt/v0" },
+        "credentialId": { "type": "string", "pattern": "^takeover-[a-f0-9]{64}$" },
+        "state": { "enum": ["ready", "failed"] },
+        "failure": { "type": ["string", "null"], "enum": [null, "credential_tampered", "member_missing", "member_digest_mismatch", "extra_member", "checkpoint_mismatch", "environment_mismatch", "authorization_mismatch"] },
+        "checks": { "type": "array", "items": { "$ref": "#/$defs/stagingCheck" } },
+        "workingCopy": { "type": ["string", "null"] }
+      }
+    },
+    "callEvent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "unitId", "requestId", "attemptId", "phase", "operation", "inputCheckpoint", "outputCheckpoint", "components", "coverage", "at"],
+      "properties": {
+        "schema": { "const": "continuation-call-event/v0" },
+        "unitId": { "$ref": "#/$defs/id" },
+        "requestId": { "$ref": "#/$defs/id" },
+        "attemptId": { "$ref": "#/$defs/id" },
+        "phase": { "enum": ["start", "completed", "failed", "refused"] },
+        "operation": { "enum": ["read", "probe", "edit", "export", "download"] },
+        "inputCheckpoint": { "$ref": "#/$defs/sha256" },
+        "outputCheckpoint": { "type": ["string", "null"], "pattern": "^sha256:[a-f0-9]{64}$" },
+        "components": { "type": "array", "items": { "$ref": "#/$defs/componentRef" } },
+        "coverage": { "enum": ["observed", "partial", "unknown"] },
+        "at": { "$ref": "#/$defs/time" }
+      }
+    },
+    "adoptionCredential": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "adoptionId", "unitId", "takeoverCredentialId", "sources", "inputCheckpoint", "outputCheckpoint", "resultCheck", "ruleVersion", "state"],
+      "properties": {
+        "schema": { "const": "continuation-adoption-credential/v0" },
+        "adoptionId": { "type": "string", "pattern": "^adoption-[a-f0-9]{64}$" },
+        "unitId": { "$ref": "#/$defs/id" },
+        "takeoverCredentialId": { "type": "string", "pattern": "^takeover-[a-f0-9]{64}$" },
+        "sources": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false,
+          "required": ["assetId", "version", "componentId", "relation"],
+          "properties": {
+            "assetId": { "$ref": "#/$defs/id" }, "version": { "$ref": "#/$defs/id" }, "componentId": { "$ref": "#/$defs/id" },
+            "relation": { "enum": ["contained", "used", "ancestor_only", "unknown"] } } } },
+        "inputCheckpoint": { "$ref": "#/$defs/sha256" },
+        "outputCheckpoint": { "$ref": "#/$defs/sha256" },
+        "resultCheck": { "enum": ["passed", "failed", "not_run"] },
+        "ruleVersion": { "$ref": "#/$defs/version" },
+        "state": { "enum": ["pending", "accepted", "rejected"] }
+      }
+    },
+    "versionProvenance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "versionId", "outputDigest", "parents", "componentSources"],
+      "properties": {
+        "schema": { "const": "continuation-version-provenance/v0" },
+        "versionId": { "$ref": "#/$defs/id" },
+        "outputDigest": { "$ref": "#/$defs/sha256" },
+        "parents": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["assetId", "version"],
+          "properties": { "assetId": { "$ref": "#/$defs/id" }, "version": { "$ref": "#/$defs/id" } } } },
+        "componentSources": { "type": "array", "items": { "type": "object", "additionalProperties": false,
+          "required": ["componentId", "sourceAssetId", "sourceVersion", "relation"],
+          "properties": {
+            "componentId": { "$ref": "#/$defs/id" }, "sourceAssetId": { "$ref": "#/$defs/id" }, "sourceVersion": { "$ref": "#/$defs/id" },
+            "relation": { "enum": ["contained", "used", "ancestor_only", "unknown"] } } } }
+      }
+    }
+  }
+}

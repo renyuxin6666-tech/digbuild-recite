@@ -1,0 +1,12 @@
+{
+  "name": "recite",
+  "version": "0.2.1",
+  "description": "Use a local Blender model through scoped checks, verified acquisition and a recorded object-location edit.",
+  "author": { "name": "DIGBUILD" },
+  "skills": "./skills/",
+  "mcpServers": "./mcp/codex.json",
+  "interface": {
+    "displayName": "DIGBUILD · ReCite",
+    "shortDescription": "检查模型，继续编辑，保留来源"
+  }
+}
