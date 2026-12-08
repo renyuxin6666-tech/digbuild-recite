@@ -1,0 +1,19 @@
+{
+  "adoptionId": "adoption-b7c9c09fb837f27d7421ad0fc8b116d14bf572027128a5d942303debab48fb96",
+  "schema": "continuation-adoption-credential/v0",
+  "unitId": "unit-62136d1dd0e93fc163ae73eaf58cd6d1",
+  "takeoverCredentialId": "takeover-ba202a1c1d84011ff8cbcdf9c743d7360105f257006bc669dcd2bfd41735778e",
+  "sources": [
+    {
+      "assetId": "asset-95633104e6b024fde8367a3433b7e249",
+      "version": "v-d8ff01b2676a56f8ec34ebc0ba8e6c9b6ca98ff8b3e7c4568575570fcdd13a60",
+      "componentId": "source-blend",
+      "relation": "used"
+    }
+  ],
+  "inputCheckpoint": "sha256:b7bdb153945c7885617bc4d27e8384252d12f50fb39ae333385530502c9085cc",
+  "outputCheckpoint": "sha256:da5e5e4f42f31bba9895fdea6a394058efa800779da9ee53e8709ebedc8bd899",
+  "resultCheck": "passed",
+  "ruleVersion": "recite-local-v0.1",
+  "state": "accepted"
+}

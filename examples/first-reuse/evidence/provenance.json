@@ -1,0 +1,19 @@
+{
+  "schema": "continuation-version-provenance/v0",
+  "versionId": "v-cf01c8b034d224027033789724145d2b65c6e42b810623fa1bc6d00db6576c62",
+  "outputDigest": "sha256:cf01c8b034d224027033789724145d2b65c6e42b810623fa1bc6d00db6576c62",
+  "parents": [
+    {
+      "assetId": "asset-95633104e6b024fde8367a3433b7e249",
+      "version": "v-d8ff01b2676a56f8ec34ebc0ba8e6c9b6ca98ff8b3e7c4568575570fcdd13a60"
+    }
+  ],
+  "componentSources": [
+    {
+      "componentId": "source-blend",
+      "sourceAssetId": "asset-95633104e6b024fde8367a3433b7e249",
+      "sourceVersion": "v-d8ff01b2676a56f8ec34ebc0ba8e6c9b6ca98ff8b3e7c4568575570fcdd13a60",
+      "relation": "used"
+    }
+  ]
+}

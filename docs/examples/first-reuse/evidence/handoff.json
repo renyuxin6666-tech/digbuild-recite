@@ -1,0 +1,46 @@
+{
+  "schema": "digbuild-recite-handoff/v0",
+  "target": "codex",
+  "task": "Move EntranceDoor 1.2 metres along X. Preserve StairCore and reopen the result.",
+  "source": {
+    "workId": "work-a655681d3fffd2c4756a5be6",
+    "identity": "draft:work-a655681d3fffd2c4756a5be6@d8ff01b2676a56f8ec34ebc0ba8e6c9b6ca98ff8b3e7c4568575570fcdd13a60",
+    "kind": "draft",
+    "submissionId": null,
+    "draftId": "work-a655681d3fffd2c4756a5be6",
+    "title": "Entrance study",
+    "licenseId": "CC0-1.0",
+    "attribution": [
+      {
+        "authorName": "ReCite example studio",
+        "title": "Entrance study",
+        "sourceIdentity": "draft:work-a655681d3fffd2c4756a5be6@d8ff01b2676a56f8ec34ebc0ba8e6c9b6ca98ff8b3e7c4568575570fcdd13a60",
+        "licenseId": "CC0-1.0"
+      }
+    ],
+    "sourceDigest": "f1c86181a8c7ac68a12978911257a4918edfd91946f7d21fade6002af0f5127a"
+  },
+  "selectedAsset": {
+    "name": "door.blend",
+    "role": "source",
+    "sha256": "d8ff01b2676a56f8ec34ebc0ba8e6c9b6ca98ff8b3e7c4568575570fcdd13a60",
+    "bytes": 91756,
+    "license": "CC0-1.0"
+  },
+  "assets": [
+    {
+      "name": "door.blend",
+      "role": "source",
+      "sha256": "d8ff01b2676a56f8ec34ebc0ba8e6c9b6ca98ff8b3e7c4568575570fcdd13a60",
+      "bytes": 91756,
+      "license": "CC0-1.0"
+    }
+  ],
+  "status": {
+    "eligibility": "not_checked",
+    "acquisition": "not_started",
+    "adoption": "not_recorded",
+    "ledger": "not_configured",
+    "publication": "unchanged"
+  }
+}

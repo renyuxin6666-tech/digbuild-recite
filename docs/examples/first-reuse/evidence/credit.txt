@@ -1,0 +1,9 @@
+Entrance study — local use record
+
+Declared creator: ReCite example studio | CC0-1.0
+Source version: draft:work-a655681d3fffd2c4756a5be6@d8ff01b2676a56f8ec34ebc0ba8e6c9b6ca98ff8b3e7c4568575570fcdd13a60
+Source SHA-256: d8ff01b2676a56f8ec34ebc0ba8e6c9b6ca98ff8b3e7c4568575570fcdd13a60
+Result SHA-256: cf01c8b034d224027033789724145d2b65c6e42b810623fa1bc6d00db6576c62
+Adoption ID: adoption-b7c9c09fb837f27d7421ad0fc8b116d14bf572027128a5d942303debab48fb96
+The local runner recorded a completed object-location edit and reopened its result.
+This borrower-side record carries the source declaration. Ledger and payment status: not configured.

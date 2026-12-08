@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Cite this software version when you use the public ReCite plugin. Please credit individual assets using their own declarations."
+title: "DIGBUILD ReCite"
+type: software
+authors:
+  - name: "DIGBUILD"
+version: "0.2.1"
+repository-code: "https://github.com/renyuxin6666-tech/digbuild-recite"
+url: "https://renyuxin6666-tech.github.io/digbuild-recite/"
+keywords:
+  - digital assets
+  - provenance
+  - creator attribution
+  - Blender
+  - agent tools

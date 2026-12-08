@@ -90,10 +90,12 @@ async function data(url, signal) {
 function nav() {
   document.documentElement.lang = cn ? "zh-CN" : "en";
   $("explore-link").textContent = t("Explore", "探索");
+  $("creators-link").textContent = t("Creators", "创作者");
   $("research-link").textContent = t("Research", "研究");
   $("install-link").textContent = t("Get plugin ↗", "获取插件 ↗");
   $("language").textContent = t("中文", "EN");
   for (const [id, active] of [
+    ["creators-link", path() === "/creators"],
     ["research-link", path() === "/research"],
     ["explore-link", path() === "/" || path().startsWith("/work/")],
     ["install-link", path() === "/install"],
@@ -150,12 +152,12 @@ function openSheet() {
       en +
       " and check my local Blender file. Help me locate " +
       subject +
-      ". Show candidate object names so I can choose one and specify how far to move it. Save a new copy and reopen it to check the result.",
+      ". Show candidate object names so I can choose one and specify how far to move it. Save a new copy, reopen it, then show the original creator, source version and the local adoption record I can give back to the creator.",
     "用 ReCite 读取《" +
       w.displayTitle +
       "》的交接单，核对我本地的 Blender 文件。帮我找到" +
       subject +
-      "。先列出候选物体名称，由我选定对象和移动距离，再另存新副本并重新打开检查。",
+      "。先列出候选物体名称，由我选定对象和移动距离，再另存副本、重新打开检查，并列出能交还给原作者的署名、来源版本和本地采用记录。",
   );
   $("sheet-content").innerHTML =
     '<div class="micro">Codex × ReCite</div><h2>' +
@@ -414,9 +416,16 @@ function buildExplore() {
     t("Render", "渲染图") +
     '</button></div><label id="section-tool" class="section-tool" hidden>' +
     t("Cut height", "剖切高度") +
-    ' <input id="slice" type="range" min="2" max="100" value="68"></label><div class="caption"><div id="region" class="region"></div><h1 id="title"></h1><span id="native" class="native"></span><button class="action" id="continue">' +
+    ' <input id="slice" type="range" min="2" max="100" value="68"></label><div class="caption"><div id="region" class="region"></div><h1 id="title"></h1><span id="native" class="native"></span><p class="hero-purpose">' +
+    t(
+      "Start with this model. Keep its maker in the credits.",
+      "用已有模型接着做，让原作者在新版本里有据可查。",
+    ) +
+    '</p><button class="action" id="continue">' +
     t("Continue in Codex", "用 Codex 接着做") +
-    ' <span aria-hidden="true">↗</span></button></div><div class="stage-meta"><i>●</i><span id="credit"></span></div><div id="viewtools" class="viewtools"><span class="hint">' +
+    ' <span aria-hidden="true">↗</span></button></div><div class="stage-meta"><i>●</i><a id="credit" href="' +
+    at("/creators/#record") +
+    '"></a></div><div id="viewtools" class="viewtools"><span class="hint">' +
     t("Click a detail · Drag to orbit", "点选构件 · 拖动旋转") +
     '</span><button id="zoomout" aria-label="' +
     t("Zoom out", "缩小") +
@@ -438,7 +447,21 @@ function buildExplore() {
     t("Scroll collection left", "向前浏览") +
     '">←</button><button id="next" aria-label="' +
     t("Scroll collection right", "向后浏览") +
-    '">→</button></div></div><div id="rail" class="rail"></div></section>';
+    '">→</button></div></div><div id="rail" class="rail"></div></section><section class="credit-intro"><div><h2>' +
+    t(
+      "Who gets credit for the next version?",
+      "下一个版本里，还有原作者的名字吗？",
+    ) +
+    "</h2><p>" +
+    t(
+      "Your agent can start with someone else’s model. ReCite keeps the creator and source version in the record when an edit succeeds.",
+      "你的 Agent 可以借用别人做好的模型。一次修改成功后，ReCite 把原作者和实际采用的版本留在这次工作的记录里。",
+    ) +
+    '</p></div><a href="' +
+    at("/creators/#record") +
+    '">' +
+    t("Follow one recorded edit", "看一次实际采用") +
+    " →</a></section>";
   try {
     viewer = new PointView(
       $("scene"),
@@ -499,8 +522,8 @@ function reader(research) {
         t("Research", "研究") +
         "</h1><p>" +
         t(
-          "How can an agent pick up a model someone else started, change one part, and leave a trace of what it used? Architecture is our first test case.",
-          "一个人做完模型，另一个人的 Agent 能否接过来，只改一个构件，并留下采用了哪个版本的记录？建筑是我们的首个验证领域。",
+          "A creator hands over a model, and a second person delivers a revision made in Codex. Can the recipient tell whose work the revision used and which version it came from? A component library or a parametric workflow can pass through the same hands. ReCite starts with a Blender model so the handoff, edit and source credit can be inspected together.",
+          "创作者交出模型，另一个人用 Codex 改好后交付。收到成品的人，还能查到它采用了谁做的哪一版吗？一套构件库、一段参数化流程，也会在多个项目之间传递。ReCite 先从 Blender 模型做起，让人能核对一次真实的交付、修改和署名。",
         ) +
         "</p><section><h2>" +
         t("A change you can check", "可以复查的一次修改") +
@@ -566,6 +589,12 @@ function reader(research) {
 }
 async function boot() {
   nav();
+  if (path() === "/creators") {
+    document.title = t("Creator credit", "创作者署名") + " — ReCite";
+    const { showCreatorGuide } = await import("./creator-guide.js");
+    await showCreatorGuide({ element: $("app"), t, at, github });
+    return;
+  }
   if (path() === "/research" || path() === "/install") {
     reader(path() === "/research");
     return;
@@ -620,6 +649,8 @@ $("language").onclick = () => {
       }
       $("rail").scrollLeft = offset;
     });
+  } else if (path() === "/creators") {
+    void boot();
   } else reader(path() === "/research");
 };
 window.addEventListener("popstate", () => {
