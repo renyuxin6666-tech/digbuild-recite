@@ -1,8 +1,8 @@
 # ReCite
 
-**让 Agent 找到别人做好的作品，接着创作，把来源带进新成果。** 你只需告诉 Codex 想做什么。它可以按任务检索建筑或动效，也能读一份由创作者分享的脚本、组件清单。创作者只需提供作品说明和版本指纹，源文件可以留在自己手里。
+**让 Agent 找到别人做好的作品，接着创作，把来源带进新成果。** 告诉 Codex、WorkBuddy 或 Grok Bot 你想做什么。它可以按任务检索建筑或动效，也能读一份由创作者分享的脚本、组件清单。创作者只需提供作品说明和版本指纹，源文件可以留在自己手里。
 
-[观看《下一位创作者》并试用动效](https://renyuxin6666-tech.github.io/digbuild-recite/studio/) · [安装 Codex 插件](guides/install.md) · [English](README.md)
+[观看《下一位创作者》并试用动效](https://renyuxin6666-tech.github.io/digbuild-recite/studio/) · [选择客户端并安装](https://renyuxin6666-tech.github.io/digbuild-recite/install/) · [English](README.md)
 
 [![播放 52 秒短片《下一位创作者》](docs/studio/poster.jpg)](https://renyuxin6666-tech.github.io/digbuild-recite/studio/)
 
@@ -43,7 +43,7 @@ codex plugin marketplace add renyuxin6666-tech/digbuild-recite
 codex plugin add recite@digbuild-recite-public
 ```
 
-新开项目对话即可检索作品。编辑前还需要绑定本地项目与 Blender。网站中的 13 座建筑提供浏览和版本交接，完整可编辑模型由获准持有者另行交付。[安装与排错](guides/install.md) · [插件 v0.3.0](https://github.com/renyuxin6666-tech/digbuild-recite/releases/tag/v0.3.0)
+新开项目对话即可检索作品。编辑前还需要绑定本地项目与 Blender。网站中的 13 座建筑提供浏览和版本交接，完整可编辑模型由获准持有者另行交付。[安装与排错](guides/install.md) · [插件 v0.4.0](https://github.com/renyuxin6666-tech/digbuild-recite/releases/tag/v0.4.0)
 
 ## 深入了解
 

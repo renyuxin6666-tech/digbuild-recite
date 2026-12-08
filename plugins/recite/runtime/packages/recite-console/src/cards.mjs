@@ -80,7 +80,7 @@ export function publishedCard({ assetId, title, licence, note, creatorId }) {
   };
 }
 
-export const HANDOFF_TARGETS = Object.freeze(['claude-code', 'codex']);
+export const HANDOFF_TARGETS = Object.freeze(['claude-code', 'codex', 'workbuddy', 'grok-bot']);
 export const HANDOFF_TASK = '检查所选源文件，讨论一次有边界的对象位置修改（set_object_location）。这是惰性文本，不是可执行脚本；不代表探针已通过。';
 
 /** Digest of the public card context this handoff was generated from. Not a website signature. */
@@ -98,7 +98,7 @@ export function cardContextDigest(card) {
  */
 export function officialHandoff(card, { target = 'codex' } = {}) {
   if (!card?.selectedAsset) return null;
-  if (!HANDOFF_TARGETS.includes(target)) throw Object.assign(new Error('请选择 Codex 或 Claude Code'), { status: 400, code: 'INVALID_TARGET' });
+  if (!HANDOFF_TARGETS.includes(target)) throw Object.assign(new Error('未知的交接客户端'), { status: 400, code: 'INVALID_TARGET' });
   const licence = card.selectedAsset.license || card.licence || '';
   const asset = { name: card.selectedAsset.name, role: card.selectedAsset.role || 'source', sha256: card.selectedAsset.sha256, bytes: card.selectedAsset.bytes, license: licence };
   const identity = `builtin:${card.assetId}@${card.version}`;

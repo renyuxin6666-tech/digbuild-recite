@@ -1,6 +1,37 @@
-# Install ReCite in Codex
+# Connect ReCite to your agent
 
 The public plugin is `recite@digbuild-recite-public`. Its MCP server runs locally under Node.js 20 or newer. Blender is needed for checks and edits. Browsing the bundled declarations only needs Node.js.
+
+[中文交互安装说明](https://renyuxin6666-tech.github.io/digbuild-recite/install/) · [Codex](#install-in-codex) · [WorkBuddy](#workbuddy-desktop) · [Grok Bot](#grok-bot)
+
+## WorkBuddy Desktop
+
+1. Install Node.js 20+ on the Windows or macOS computer that runs WorkBuddy. Extract the [v0.4.0 plugin ZIP](https://github.com/renyuxin6666-tech/digbuild-recite/releases/tag/v0.4.0) into a directory you intend to keep.
+2. From its top directory run `node plugins/recite/scripts/client-config.mjs workbuddy`. The output uses the actual paths to Node and the ReCite launcher, including paths with spaces.
+3. Open the desktop connector settings and choose **Add MCP**. Add the printed `recite` entry inside the existing `mcpServers` object. Save, review and enable the connector. Start a new conversation and try the request below.
+
+For file output, regenerate the entry with `--project-root "D:/your-existing-project"`. To edit a model, also pass `--blender "D:/path/to/blender.exe"`. Save the changed entry and restart the connector. [WorkBuddy connector specification](https://open.workbuddy.cn/docs/connector)
+
+## Grok Bot
+
+Command connectors run on the **Bot’s cloud computer** and can be used by the other Bots on your account. Start with the public catalog. The search needs Node.js 20+ in the Bot environment. You can keep your desktop files in place.
+
+1. On the Bot’s computer, use a terminal in your chosen directory, or ask the Bot to run these commands there.
+
+```sh
+git clone --depth 1 --branch v0.4.0 https://github.com/renyuxin6666-tech/digbuild-recite.git recite-0.4.0
+cd recite-0.4.0
+node plugins/recite/scripts/client-config.mjs grok-bot
+```
+
+2. In the desktop app open **Connect apps → Add a custom connector → Command**. Name it **ReCite**. Use the printed `command` and enter the `args` values in order, keeping each path or flag as a single argument. Choose **Add plugin**.
+3. Start with public discovery. Generating a file requires an existing, explicitly chosen Bot project. Rerun the generator on that computer with `--project-root "/absolute/path/to/demo-project"` and update the connector. Other Bots that can use this connector can use its binding. A Blender task also needs an authorised matching model and Blender on that computer. [Grok Bot app setup](https://docs.grok.com/grok-bot/computer-and-apps) · [Grok Bot MCP capabilities](https://docs.grok.com/grok-bot/mcp)
+
+### First request in any client
+
+> Find a particle portal for a game. Show me its creator, version and terms before generating anything.
+
+Look for **Orbital Echo**. With an empty project bound, ask to generate the game portal and show its source fingerprint. A second client pointed at that same project can call `recite_project_activity` to read its existing record. A separate cloud project has its own files and history.
 
 ## Install in Codex
 
@@ -9,7 +40,7 @@ codex plugin marketplace add renyuxin6666-tech/digbuild-recite
 codex plugin add recite@digbuild-recite-public
 ```
 
-Alternatively, extract `recite-codex-preview.zip` from [release v0.3.0](https://github.com/renyuxin6666-tech/digbuild-recite/releases/tag/v0.3.0). Run `codex plugin marketplace add .` from its extracted root, then the same plugin-add command. The Release includes a SHA-256 file for the standalone ZIP.
+Alternatively, extract `recite-agents.zip` from [release v0.4.0](https://github.com/renyuxin6666-tech/digbuild-recite/releases/tag/v0.4.0). Run `codex plugin marketplace add .` from its extracted root, then the same plugin-add command. The Release includes a SHA-256 file for the standalone ZIP.
 
 Open a fresh project chat. Ask: **“Use ReCite to find Villa Savoye and show its source declaration.”** Finding a work checks the catalogue path. A model edit requires a project binding and a Blender executable.
 

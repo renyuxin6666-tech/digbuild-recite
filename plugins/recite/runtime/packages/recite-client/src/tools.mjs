@@ -79,7 +79,7 @@ export function createToolRouter({ getService, configuration = {} }) {
     if (CONSOLE_METHODS.has(name)) return consoleLink()[methods.get(name)](args);
     if (name === 'recite_list_works') return listWorks({ query: args.query || '', consoleUrl: configuration.consoleUrl });
     if (name === 'recite_get_work') return getWork(args.assetId, { consoleUrl: configuration.consoleUrl });
-    if (name === 'recite_get_handoff') return getHandoff(args.assetId, { consoleUrl: configuration.consoleUrl });
+    if (name === 'recite_get_handoff') return getHandoff(args.assetId, { consoleUrl: configuration.consoleUrl, target: configuration.host });
     if (name === 'set_object_location') return {
       executed: false,
       operation: 'set_object_location',
@@ -92,7 +92,7 @@ export function createToolRouter({ getService, configuration = {} }) {
     if (CATALOG_METHODS.has(name)) throw Object.assign(new Error('Unknown ReCite tool'), { code: 'UNKNOWN_TOOL' });
     if (!configuration.projectRoot) {
       if (name === 'recite_status') return {
-        state: 'unconfigured', version: '0.3.0', supportedHosts: ['Codex', 'Claude Code'],
+        state: 'unconfigured', version: '0.4.0', supportedHosts: ['Codex', 'WorkBuddy', 'Grok Bot', 'Claude Code'],
         supportedOperations: ['set_object_location'], ledgerStatus: 'not_configured', publicationStatus: 'not_published',
         nextStep: 'Launch with --project-root and --blender, or set RECITE_PROJECT_ROOT and RECITE_BLENDER_PATH. The project must be explicitly selected by its owner.',
       };

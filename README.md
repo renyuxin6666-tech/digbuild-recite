@@ -1,8 +1,8 @@
 # ReCite
 
-**Give your agent a task. Let it find work to build on and carry the maker into the result.** Search a collection of buildings, a motion preset or a creator-selected catalog of scripts and components. Share a declaration and version fingerprint while keeping the source file with its holder.
+**Give your agent a task. Let it find work to build on and carry the maker into the result.** Use Codex, WorkBuddy or Grok Bot to search a collection of buildings, a motion preset or a creator-selected catalog of scripts and components. Share a declaration and version fingerprint while keeping the source file with its holder.
 
-[Watch The Next Maker and try the effect](https://renyuxin6666-tech.github.io/digbuild-recite/studio/en.html) · [Install in Codex](guides/install.md) · [中文](README.zh-CN.md)
+[Watch The Next Maker and try the effect](https://renyuxin6666-tech.github.io/digbuild-recite/studio/en.html) · [Choose your client](https://renyuxin6666-tech.github.io/digbuild-recite/install/) · [中文](README.zh-CN.md)
 
 [![Watch the 52-second launch film](docs/studio/poster.jpg)](https://renyuxin6666-tech.github.io/digbuild-recite/studio/en.html)
 
@@ -43,7 +43,7 @@ codex plugin marketplace add renyuxin6666-tech/digbuild-recite
 codex plugin add recite@digbuild-recite-public
 ```
 
-Start a new Codex chat. You can search the bundled collection immediately. For local edits, point the plugin to the project you chose and your Blender executable. [Configuration and troubleshooting](guides/install.md) · [Versioned plugin download](https://github.com/renyuxin6666-tech/digbuild-recite/releases/tag/v0.3.0)
+Start a new Codex chat. You can search the bundled collection immediately. For local edits, point the plugin to the project you chose and your Blender executable. [Configuration and troubleshooting](guides/install.md) · [Versioned plugin download](https://github.com/renyuxin6666-tech/digbuild-recite/releases/tag/v0.4.0)
 
 ## What creators can do with a use record
 

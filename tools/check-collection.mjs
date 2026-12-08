@@ -15,6 +15,9 @@ for (const {assetId, card} of works) {
   }
   const handoff=await json('docs/api/works/'+assetId+'/handoff.json');
   assert.equal(handoff.selectedAsset.sha256,card.selectedAsset.sha256);
+  for (const target of ['workbuddy', 'grok-bot']) {
+    assert.deepEqual(await json('docs/api/works/'+assetId+'/handoff-'+target+'.json'), {...handoff, target});
+  }
   await file('docs/work/'+assetId+'/index.html');
 }
 for(const name of ['handoff.json','adoption.json','provenance.json','credit.txt']){

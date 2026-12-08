@@ -31,7 +31,7 @@
     "handoff": {
       "type":"object","additionalProperties":false,"required":["schema","target","task","source","selectedAsset","assets","status"],
       "properties":{
-        "schema":{"const":"digbuild-recite-handoff/v0"},"target":{"enum":["codex","claude-code"]},
+        "schema":{"const":"digbuild-recite-handoff/v0"},"target":{"enum":["codex","claude-code","workbuddy","grok-bot"]},
         "task":{"type":"string","minLength":1,"maxLength":2000},"source":{"$ref":"#/$defs/source"},
         "selectedAsset":{"$ref":"#/$defs/asset"},"assets":{"type":"array","minItems":1,"maxItems":100,"items":{"$ref":"#/$defs/asset"}},
         "status":{"type":"object","additionalProperties":false,"required":["eligibility","acquisition","adoption","ledger","publication"],"properties":{"eligibility":{"const":"not_checked"},"acquisition":{"const":"not_started"},"adoption":{"const":"not_recorded"},"ledger":{"const":"not_configured"},"publication":{"const":"unchanged"}}}

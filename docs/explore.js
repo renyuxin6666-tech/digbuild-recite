@@ -1,3 +1,4 @@
+import { clients, chosenClient, chooseClient, clientOptions, showInstall } from "./client-guide.js";
 import { PointView } from "./point-view.js";
 
 const mount = document.querySelector("meta[name=recite-mount]")?.content || "";
@@ -6,8 +7,6 @@ const $ = (id) => document.getElementById(id);
 const at = (path) => mount + path;
 const api = (path) => at(path + (isStatic ? ".json" : ""));
 const imageOf = (work) => at(work.previewUrl + (isStatic ? ".jpg" : ""));
-const release =
-  "https://github.com/renyuxin6666-tech/digbuild-recite/releases/tag/v0.3.0";
 const github = "https://github.com/renyuxin6666-tech/digbuild-recite";
 const escape = (value) =>
   String(value).replace(
@@ -162,7 +161,7 @@ function openSheet() {
       "。先列出候选物体名称，由我选定对象和移动距离，再另存副本、重新打开检查，并列出能交还给原作者的署名、来源版本和本地采用记录。",
   );
   $("sheet-content").innerHTML =
-    '<div class="micro">Codex × ReCite</div><h2>' +
+    '<label class="host-choice">' + t('Continue with', '接续工具') + ' <select id="handoff-client">' + clientOptions() + '</select></label><h2>' +
     escape(title(w)) +
     "</h2><p>" +
     t(
@@ -184,20 +183,34 @@ function openSheet() {
     " · " +
     escape(w.card?.version || w.versions[0].version) +
     ' · <a href="' +
-    at("/install/") +
+    at("/install/") + "?client=" + chosenClient() +
     '">' +
     t("Install plugin", "安装插件") +
     ' ↗</a></p><span id="copy-status" role="status"></span>';
-  const handoffLink = new URL(
-    api("/api/works/" + w.assetId + "/handoff"),
-    location.origin,
-  ).href;
+  function handoffUrl() {
+    const route = "/api/works/" + w.assetId + "/handoff";
+    if (chosenClient() === "codex") return api(route);
+    return isStatic ? api(route + "-" + chosenClient()) : at(route + "?target=" + chosenClient());
+  }
   const source = w.card?.selectedAsset;
   const version = w.card?.version || w.versions[0].version;
   const reference =
     w.assetId + " / " + version + " · " + w.creatorLabel + " · " + w.licence;
-  const handoffPrompt = prompt + "\n\n" + reference + "\n" + handoffLink;
-  $("prompt").textContent = prompt;
+  let handoffPrompt;
+  function updateClient() {
+    const message = chosenClient() === "grok-bot" ? t(
+      "Read the public handoff and identify the creator, version and required source file. For the following edit, first ask whether an authorised copy and Blender are already available in the bound cloud project. ",
+      "先读公开交接单，找出作者、版本和所需源文件。若要执行下述修改，请先问我已绑定的云项目里是否已有获准使用的副本和 Blender。"
+    ) + prompt.replace("my local Blender file", "the project’s Blender file").replace("我本地的 Blender 文件", "该项目的 Blender 文件") : prompt;
+    $("prompt").textContent = message;
+    $("handoff").href = handoffUrl();
+    $("copy").textContent = t("Copy for ", "复制给 ") + clients[chosenClient()];
+    $("copy-status").textContent = "";
+    $("sheet-content").querySelector(".small a").href = at("/install/") + "?client=" + chosenClient();
+    handoffPrompt = message + "\n\n" + reference + "\n" + new URL(handoffUrl(), location.origin).href;
+  }
+  $("handoff-client").onchange = e => { chooseClient(e.target.value); updateClient(); };
+  updateClient();
   const facts = document.createElement("details");
   const summary = document.createElement("summary");
   summary.textContent = t("Work record", "作品记录");
@@ -212,14 +225,12 @@ function openSheet() {
     facts.append(identity);
   }
   $("sheet-content").append(facts);
-  $("copy").textContent = t("Copy for Codex", "复制给 Codex");
-  $("handoff").href = api("/api/works/" + w.assetId + "/handoff");
   $("copy").onclick = async () => {
     try {
       await navigator.clipboard.writeText(handoffPrompt);
       $("copy-status").textContent = t(
-        "Copied. Paste into your Codex project.",
-        "已复制，可粘贴到你的 Codex 项目。",
+        "Copied. Paste into your selected agent.",
+        "已复制，可以粘贴到所选的 Agent。",
       );
     } catch {
       $("prompt").textContent = handoffPrompt;
@@ -326,8 +337,8 @@ function showMode(next) {
   mode = next;
   $("continue").firstChild.textContent =
     next !== "render" && viewer?.anchor
-      ? t("Use this detail in Codex ", "把这处交给 Codex ")
-      : t("Continue in Codex ", "用 Codex 接着做 ");
+      ? t("Continue from this detail ", "从选中位置接着做 ")
+      : t("Continue this work ", "接着做这件作品 ");
   const photo = mode === "render";
   $("cover").hidden = !photo;
   $("scene").hidden = photo || !ready;
@@ -359,8 +370,8 @@ async function select(w, push = false) {
   current = w;
   if (viewer) viewer.anchor = null;
   $("continue").firstChild.textContent = t(
-    "Continue in Codex ",
-    "用 Codex 接着做 ",
+    "Continue this work ",
+    "接着做这件作品 ",
   );
   if (push && path() !== "/work/" + w.assetId)
     history.pushState(null, "", at("/work/" + w.assetId + "/"));
@@ -426,7 +437,7 @@ function buildExplore() {
       "用已有模型接着做，让原作者在新版本里有据可查。",
     ) +
     '</p><button class="action" id="continue">' +
-    t("Continue in Codex", "用 Codex 接着做") +
+    t("Continue this work", "接着做这件作品") +
     ' <span aria-hidden="true">↗</span></button></div><div class="stage-meta"><i>●</i><a id="credit" href="' +
     at("/creators/#record") +
     '"></a></div><div id="viewtools" class="viewtools"><span class="hint">' +
@@ -475,8 +486,8 @@ function buildExplore() {
       },
       (hit) => {
         $("continue").firstChild.textContent = hit
-          ? t("Use this detail in Codex ", "把这处交给 Codex ")
-          : t("Continue in Codex ", "用 Codex 接着做 ");
+          ? t("Continue from this detail ", "从选中位置接着做 ")
+          : t("Continue this work ", "接着做这件作品 ");
       },
     );
   } catch {
@@ -516,13 +527,13 @@ function buildExplore() {
   };
 }
 function reader(research) {
+  if (!research) return showInstall({ element: $("app"), t, at, github });
   document.title =
     (research ? t("Research", "研究") : t("Get the plugin", "获取插件")) +
     " — ReCite";
   $("app").innerHTML =
     '<article class="reading"><div class="micro">DIGBUILD / ReCite</div>' +
-    (research
-      ? "<h1>" +
+    "<h1>" +
         t("Research", "研究") +
         "</h1><p>" +
         t(
@@ -548,47 +559,7 @@ function reader(research) {
         '">' +
         t("Code and reproduction instructions", "代码与复现说明") +
         " ↗</a></section>"
-      : "<h1>" +
-        t("Work with ReCite", "用 ReCite 接着做") +
-        "</h1><p>" +
-        t(
-          "Ask Codex to find a game effect, reuse it in a web component, or continue a building you already have.",
-          "告诉 Codex 要做什么。你可以从粒子动效开始，把它用在游戏和网页里，也可以接续手头的建筑模型。",
-        ) +
-        '</p><a class="cta" href="' +
-        release +
-        '">' +
-        t("Get the Codex plugin", "下载 Codex 插件") +
-        " ↗</a><section><h2>" +
-        t("Set up", "安装与配置") +
-        "</h2><ol><li>" +
-        t(
-          "Install Node.js 20 or later. Download and extract recite-codex-preview.zip from release v0.3.0.",
-          "安装 Node.js 20 或更新版本，从 v0.3.0 下载并解压 recite-codex-preview.zip。",
-        ) +
-        "</li><li>" +
-        t("From the extracted directory, run", "在解压目录运行") +
-        "<pre><code>codex plugin marketplace add .\ncodex plugin add recite@digbuild-recite-public</code></pre></li><li>" +
-        t(
-          "Set RECITE_PROJECT_ROOT for local outputs. Set RECITE_BLENDER_PATH as well for building edits. Open a fresh project chat.",
-          "为插件设置 RECITE_PROJECT_ROOT 后，在选定项目中打开新的 Codex 对话。编辑建筑时再设置 RECITE_BLENDER_PATH。",
-        ) +
-        ' <a href="' +
-        github +
-        '/blob/main/guides/install.md">' +
-        t("Configuration examples", "查看配置示例") +
-        " ↗</a></li></ol></section><section><h2>" +
-        t("Try the motion or building workflow", "试一次动效或建筑接续") +
-        "</h2><p>" +
-        t(
-          "Ask Codex to find an orbital particle portal and generate both the game and web outputs. For a building, choose a work and copy its prompt. Put the authorised Blender file in your project. Ask your agent to check the handoff, make one supported move and reopen the saved copy.",
-          "告诉 Codex「找一个粒子传送门，同时生成游戏和网页两个版本」。想改建筑，可以在收藏中选一件作品，复制任务。将获准使用的 Blender 文件放进项目，让 Agent 核对交接单、移动一个支持的构件，再重新打开保存的副本。",
-        ) +
-        '</p><a href="' +
-        at("/") +
-        '">' +
-        t("Explore the collection", "探索建筑收藏") +
-        " →</a></section>") +
+      +
     "</article>";
 }
 async function boot() {

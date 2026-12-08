@@ -13,3 +13,4 @@ jobs:
       - run: node examples/first-reuse/check.mjs
       - run: node tools/check-collection.mjs
       - run: node examples/orbital-echo/run.mjs
+      - run: node tools/check-clients.mjs

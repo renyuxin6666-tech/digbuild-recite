@@ -62,7 +62,7 @@ export async function listWorks({ query = '', consoleUrl = process.env.RECITE_CO
 }
 
 export async function getWork(assetId, options = {}) {
-  const live = await liveWorks(options.consoleUrl || process.env.RECITE_CONSOLE_URL || '');
+  const live = await liveWorks(options.consoleUrl ?? process.env.RECITE_CONSOLE_URL ?? '');
   if (live) {
     const work = live.find((item) => item.assetId === assetId);
     if (!work) throw Object.assign(new Error('Work not found'), { code: 'NOT_FOUND' });
@@ -74,13 +74,14 @@ export async function getWork(assetId, options = {}) {
 }
 
 export async function getHandoff(assetId, options = {}) {
-  const consoleUrl = options.consoleUrl || process.env.RECITE_CONSOLE_URL || '';
+  const target = options.target ?? 'codex';
+  const consoleUrl = options.consoleUrl ?? process.env.RECITE_CONSOLE_URL ?? '';
   if (consoleUrl) {
     try {
-      const response = await fetch(`${consoleUrl.replace(/\/$/, '')}/api/works/${encodeURIComponent(assetId)}/handoff`, { signal: AbortSignal.timeout(4000) });
+      const response = await fetch(`${consoleUrl.replace(/\/$/, '')}/api/works/${encodeURIComponent(assetId)}/handoff?target=${encodeURIComponent(target)}`, { signal: AbortSignal.timeout(4000) });
       if (!response.ok) throw Object.assign(new Error('站点未提供所选作品的交接。'), { code: 'HANDOFF_UNAVAILABLE' });
       const handoff = assertReciteWebHandoff(await response.json());
-      if (handoff.source.workId !== assetId || handoff.target !== 'codex') throw Object.assign(new Error('站点交接与所选作品或宿主不匹配。'), { code: 'HANDOFF_MISMATCH' });
+      if (handoff.source.workId !== assetId || handoff.target !== target) throw Object.assign(new Error('站点交接与所选作品或宿主不匹配。'), { code: 'HANDOFF_MISMATCH' });
       return handoff;
     } catch (error) {
       if (error.code) throw error;
@@ -90,5 +91,5 @@ export async function getHandoff(assetId, options = {}) {
   const { officialHandoff } = await import('../../recite-console/src/cards.mjs');
   const card = bundledCards().find((item) => item.assetId === assetId);
   if (!card) throw Object.assign(new Error('Work not found'), { code: 'NOT_FOUND' });
-  return officialHandoff(card);
+  return officialHandoff(card, { target });
 }
