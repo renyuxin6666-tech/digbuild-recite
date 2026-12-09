@@ -1,3 +1,4 @@
+import { profileForWork, showComments } from "./community.js";
 import { clients, chosenClient, chooseClient, clientOptions, showInstall } from "./client-guide.js";
 import { PointView } from "./point-view.js";
 
@@ -20,7 +21,7 @@ let cn = false;
 try {
   cn = localStorage.getItem("recite-language") === "zh";
 } catch {}
-if (['/creators', '/research'].includes(location.pathname.slice(mount.length).replace(/\/+$/, ''))) {
+if (/^\/(creators|research|work\/[a-z0-9-]+)\/?$/.test(location.pathname.slice(mount.length))) {
   const preference = new URLSearchParams(location.search).get('lang');
   if (['en','zh'].includes(preference)) cn = preference === 'zh';
 }
@@ -179,7 +180,7 @@ function openSheet() {
     ' ↓</a></div><p class="small">' +
     t("Model credit", "模型署名") +
     " · " +
-    escape(w.creatorLabel) +
+    '<a href="' + profileForWork(w.assetId,t("en","zh")) + '">' + escape(w.creatorLabel) + '</a>' +
     " · " +
     escape(w.licence) +
     "<br>" +
@@ -210,7 +211,7 @@ function openSheet() {
     $("handoff").href = handoffUrl();
     $("copy").textContent = t("Copy for ", "复制给 ") + clients[chosenClient()];
     $("copy-status").textContent = "";
-    $("sheet-content").querySelector(".small a").href = at("/install/") + "?client=" + chosenClient();
+    $("sheet-content").querySelector(".small a:last-child").href = at("/install/") + "?client=" + chosenClient();
     handoffPrompt = message + "\n\n" + reference + "\n" + new URL(handoffUrl(), location.origin).href;
   }
   $("handoff-client").onchange = e => { chooseClient(e.target.value); updateClient(); };
@@ -388,10 +389,9 @@ async function select(w, push = false) {
     "Rotate " + title(w) + " with arrow keys, zoom with + or −.",
     "使用方向键旋转" + title(w) + "，使用加减键缩放。",
   );
-  const huayan = w.assetId === "huayan-mahavira";
-  $("credit").href = at(huayan ? "/cases/huayan/" + t("en.html", "") : "/creators/#record");
-  $("credit").textContent = t("Model by ", "模型作者 · ") + w.creatorLabel + " · " + w.licence
-    + (huayan ? t(" · Field case ↗", " · 双人接续 ↗") : "");
+  $("credit").href = profileForWork(w.assetId,t("en","zh"));
+  $("credit").textContent = t("Model by ", "模型作者 · ") + w.creatorLabel + " ↗";
+  void showComments($("work-comments"),w.assetId,t);
   $("notice").hidden = true;
   $("slice").value = 68;
   ready = false;
@@ -480,7 +480,7 @@ function buildExplore() {
     at("/cases/huayan/" + t("en.html", "")) +
     '">' +
     t("Follow the Huayan handoff", "看华严寺双人接续") +
-    " →</a></section>";
+    ' →</a></section><div id="work-comments" class="catalog-comments"></div>';
   try {
     viewer = new PointView(
       $("scene"),

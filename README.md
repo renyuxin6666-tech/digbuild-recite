@@ -64,3 +64,7 @@ Architecture is the first application of a broader question: when agents work wi
 | Report a problem, propose an adapter or cite the software | [Contributing](CONTRIBUTING.md) · [Software citation](CITATION.cff) |
 
 For a model or a rendered work, use its own handoff for attribution and licence. Citations to the software identify the version of ReCite used.
+
+## Creator accounts
+
+Browse the [public creator profile](https://renyuxin6666-tech.github.io/digbuild-recite/creators/?profile=ren-yuxin&lang=en) to see works and recorded citations. The [account service](services/creator-accounts/README.md) handles email sign-in, asset-scoped private desks and public comments. Email sign-in opens after delivery is configured.

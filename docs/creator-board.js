@@ -1,15 +1,16 @@
+import {
+  api as communityApi,
+  profileUrl,
+  registry,
+  requireAccount,
+  sessionBar,
+  showComments,
+  showProfile,
+  verifiedCitation,
+} from "./community.js";
 import { showAltarDetail } from "./altar-detail.js";
 import { createValidator } from "./board-validator.mjs";
-import {
-  base64,
-  bytes,
-  canonical,
-  hash,
-  replyTools,
-  deviceKey,
-  inbox,
-  receive,
-} from "./creator-reply.mjs";
+import { base64, bytes, replyTools, deviceKey } from "./creator-reply.mjs";
 
 const escape = (value) =>
   String(value).replace(
@@ -67,13 +68,23 @@ export async function showBoard({ element, t, at }) {
   const lang = t("en", "zh");
   const here = (view) => at("/creators/?view=" + view + "&lang=" + lang);
   const isLink = location.hash.startsWith("#reply=");
-  let defaultView = "sample";
-  try {
-    if (localStorage.getItem("recite-has-inbox") === "yes")
-      defaultView = "inbox";
-  } catch {}
-  const view = isLink ? "inbox" : params().get("view") || defaultView;
-  const key = ["sample", "write", "inbox"].includes(view) ? view : "sample";
+  const profile = params().get("profile"),
+    authorOf = params().get("authorOf");
+  const view = isLink
+    ? "inbox"
+    : profile || authorOf
+      ? "profile"
+      : params().get("view") || "desk";
+  const key = [
+    "desk",
+    "sample",
+    "profile",
+    "write",
+    "inbox",
+    "comments",
+  ].includes(view)
+    ? view
+    : "desk";
   document.title = t("Creator desk", "创作者看板") + " · ReCite";
   root.innerHTML =
     '<article class="creator-desk"><header class="desk-bar"><h1>' +
@@ -82,8 +93,8 @@ export async function showBoard({ element, t, at }) {
     t("Creator views", "看板视图") +
     '">' +
     [
-      ["sample", t("Featured work", "作品案例")],
-      ["inbox", t("Inbox", "收件箱")],
+      ["desk", t("My desk", "我的面板")],
+      ["sample", t("Public case", "公开案例")],
       ["write", t("Write a reply", "写回信")],
     ]
       .map(
@@ -112,8 +123,8 @@ export async function showBoard({ element, t, at }) {
   const storeFail = () =>
     status(
       t(
-        "This browser could not open its local inbox. Allow site storage or try a normal browser window. Keep a copy of the reply file.",
-        "浏览器无法打开本地收件箱。请允许网站存储，或在普通浏览窗口打开，并保留回信文件。",
+        "Could not access your inbox. Sign in again or retry.",
+        "暂时无法访问收件箱，请重新登录或稍后重试。",
       ),
     );
   const json = async (route) => {
@@ -209,27 +220,93 @@ export async function showBoard({ element, t, at }) {
       "</dl></details></article>"
     );
   }
+  if (key === "profile") {
+    try {
+      await showProfile(body, t, { id: profile, work: authorOf });
+    } catch {
+      status(t("Could not load this profile.", "暂时无法打开作者主页。"));
+    }
+    return;
+  }
+  if (key === "comments") {
+    const asset = params().get("asset");
+    try {
+      const work = (await registry()).works.find((w) => w.assetId === asset);
+      if (!work) throw Error("asset");
+      const title = document.createElement("h2");
+      title.textContent = t(work.directoryTitle, work.displayTitle);
+      body.append(title);
+      const comments = document.createElement("div");
+      body.append(comments);
+      await showComments(comments, asset, t, { compose: true });
+    } catch {
+      status(t("Work unavailable.", "作品暂不可用。"));
+    }
+    return;
+  }
+  let me;
+  if (key === "desk" || key === "inbox") {
+    me = await requireAccount(body, t, key, params().get("asset"));
+    if (!me) return;
+    if (key === "desk" && params().has("asset")) {
+      const asset = params().get("asset");
+      try {
+        await communityApi("asset?asset=" + encodeURIComponent(asset));
+        const work = (await registry()).works.find((w) => w.assetId === asset);
+        const count =
+          asset === "huayan-mahavira" ? await verifiedCitation() : 0;
+        body.innerHTML =
+          '<a class="desk-link" href="' +
+          here("desk") +
+          '">← ' +
+          t("My assets", "我的资产") +
+          '</a><header class="profile-head"><h2>' +
+          escape(t(work.directoryTitle, work.displayTitle)) +
+          '</h2><div class="cite-count"><b>' +
+          count +
+          "</b> " +
+          t("recorded citations", "次引用") +
+          '</div></header><div id="own-comments"></div>';
+        sessionBar(body, me, t);
+        await showComments($("#own-comments"), asset, t);
+      } catch {
+        status(
+          t(
+            "This asset is unavailable in your account.",
+            "当前账号无法管理这件作品。",
+          ),
+        );
+      }
+      return;
+    }
+    if (key === "desk") {
+      body.innerHTML =
+        '<div class="desk-actions"><a class="desk-primary" href="' +
+        here("inbox") +
+        '">' +
+        t("My inbox", "我的收件箱") +
+        "</a></div>";
+      sessionBar(body, me, t);
+      if (!me.profiles.length) {
+        const empty = document.createElement("div");
+        empty.className = "desk-empty";
+        empty.textContent = t(
+          "No assets linked to this account yet.",
+          "这个账号还没有绑定资产。",
+        );
+        body.append(empty);
+      }
+      for (const id of me.profiles) {
+        const block = document.createElement("section");
+        body.append(block);
+        await showProfile(block, t, { id, privateView: true });
+      }
+      return;
+    }
+  }
   if (key === "sample") {
     try {
-      const [author, returned] = await Promise.all([
-        json("/cases/huayan/evidence/author.json"),
-        json("/cases/huayan/evidence/return.json"),
-      ]);
-      // Anchors from the fixed public archive linked in the case. Compare canonical JSON across line endings.
-      if (
-        (await hash(canonical(author))) !==
-          "3b7805037ddfd46efbc051cb08e800634dbabd8fb0923e6f67ee1cfecdeabf2a" ||
-        (await hash(canonical(returned))) !==
-          "9d8101abf0b294e92367c9e43550c47cd3bce4acc74fcc9ddeed860f62dfac77"
-      )
-        throw Error("archive");
-      if (
-        author.referenceId !== returned.referenceId ||
-        author.resultModelSHA256 !== returned.aOpenedModelSHA256Recomputed ||
-        author.matchingReferences !== 1 ||
-        author.developmentLedger.validationCode !== "VALID"
-      )
-        throw Error("sample");
+      const citations = await verifiedCitation();
       const preview = at(
         "/previews/huayan-mahavira" +
           (document.querySelector("meta[name=recite-static]") ? ".jpg" : ""),
@@ -241,9 +318,10 @@ export async function showBoard({ element, t, at }) {
             <img src="${preview}" width="1600" height="1000" alt="${t("The tiled roof and red facade of the hall", "大殿的灰瓦屋面与朱红殿门")}">
             <div class="work-credit">
               <h2 id="work-title">${t("Mahavira Hall, Huayan Monastery", "华严寺大雄宝殿")}</h2>
-              <p>${t("Model by Ren Yuxin", "原作 · 任宇新")}</p>
+              <p><a href="${profileUrl("ren-yuxin", lang)}">${t("Model by Yuxin Ren", "原作 · 任宇新")} ↗</a></p>
             </div>
           </div>
+          <a class="cite-count" href="${caseUrl}#edit"><b>${citations}</b> ${t("recorded citation", "次引用")}</a>
           <div class="return-row">
             <div class="return-copy"><h3>${t("Collaborator B returned a new version", "接手者 B 交回了新版本")}</h3>
             <p>${t("Kept the hall and reshaped the sides of the altar.", "沿用大殿模型，把佛坛的直边改成了分层边缘。")}</p></div>
@@ -253,7 +331,8 @@ export async function showBoard({ element, t, at }) {
             <div class="altar-pair"></div>
             <a class="full-case" href="${caseUrl}#edit">${t("Full case and records", "完整案例与回执")} <span aria-hidden="true">↗</span></a>
           </section>
-        </section>`;
+        </section><div id="case-comments"></div>`;
+      void showComments($("#case-comments"), "huayan-mahavira", t);
       const toggle = $(".detail-toggle");
       const panel = $("#altar-detail");
       let drawing;
@@ -299,11 +378,12 @@ export async function showBoard({ element, t, at }) {
   }
   if (key === "inbox") {
     body.innerHTML = `<header class="inbox-head"><div><h2>${t("Received replies", "收到的回信")}</h2>
-      <p>${t("Saved in this browser", "保存在当前浏览器")}</p></div>
+      <p>${t("Private to your account", "仅当前账号可见")}</p></div>
       <div class="desk-actions"><label class="desk-file">${t("Import reply", "导入回信")}<input type="file" id="open-reply" accept=".json,application/json"></label>
       <button class="desk-primary" id="invite">${t("Invite a reply", "邀请回信")}</button></div>
       <input id="invite-url" aria-label="${t("Invitation link", "回信邀请链接")}" readonly hidden></header>
       <section id="incoming"></section><section id="received"></section>`;
+    sessionBar(body, me, t);
     $("#invite").onclick = async () => {
       const link = new URL(here("write"), location.origin).href;
       try {
@@ -325,7 +405,7 @@ export async function showBoard({ element, t, at }) {
     async function refresh() {
       const current = ++revision;
       try {
-        const items = await inbox(),
+        const { items } = await communityApi("replies"),
           good = [];
         let bad = 0;
         for (const note of items) {
@@ -524,10 +604,9 @@ export async function showBoard({ element, t, at }) {
       $("#save-note").onclick = () => download(note);
       $("#keep").onclick = async () => {
         try {
-          const added = await receive(checked);
-          try {
-            localStorage.setItem("recite-has-inbox", "yes");
-          } catch {}
+          const { added } = await communityApi("replies", {
+            note: checked.note,
+          });
           $("#incoming").replaceChildren();
           if (isLink) history.replaceState(null, "", here("inbox"));
           await refresh();
@@ -536,8 +615,15 @@ export async function showBoard({ element, t, at }) {
               ? t("Reply saved.", "已收进看板。")
               : t("This reply is already on your desk.", "这封回信已经收录。"),
           );
-        } catch {
-          storeFail();
+        } catch (e) {
+          if (e.status === 403)
+            status(
+              t(
+                "This receipt is for a work outside your account.",
+                "这封回信属于其他作品，无法收进当前账号。",
+              ),
+            );
+          else storeFail();
         }
       };
     }

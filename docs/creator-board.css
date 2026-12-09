@@ -473,3 +473,83 @@
 #incoming:not(:empty) ~ #received .desk-empty {
   display: none;
 }
+
+.cite-count {
+  display: inline-flex;
+  gap: 6px;
+  align-items: baseline;
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.cite-count b {
+  color: var(--accent);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+}
+.cite-count + .return-row {
+  padding-top: 10px;
+}
+.work-credit a:hover {
+  text-decoration: underline;
+}
+.account-gate {
+  padding: clamp(28px, 6vw, 76px) 0;
+  max-width: 420px;
+}
+.account-gate h2,
+.profile-head h2 {
+  margin: 0 0 8px;
+  font-size: clamp(25px, 4vw, 42px);
+}
+.account-gate p,
+.profile-metrics,
+.profile-card small {
+  color: var(--muted);
+}
+.account-gate a:not(.desk-primary) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+}
+.profile-head {
+  padding: 22px 0 12px;
+}
+.profile-metrics b {
+  color: var(--paper);
+  margin-right: 3px;
+}
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(175px, 45%), 1fr));
+  gap: 28px 14px;
+}
+.profile-card {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+.profile-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #272d28;
+}
+.profile-card strong {
+  font-size: 15px;
+  margin-top: 3px;
+}
+.profile-card small {
+  font-size: 13px;
+}
+.session-bar {
+  justify-content: flex-end;
+  margin: 4px 0 12px;
+}
+.session-bar small {
+  overflow-wrap: anywhere;
+}

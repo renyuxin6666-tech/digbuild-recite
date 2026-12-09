@@ -6,6 +6,11 @@ const file = name => readFile(new URL(name,repo));
 const json = async name => JSON.parse(await file(name));
 const {works} = await json('docs/api/discover.json');
 const studies = await json('docs/studies/index.json');
+const {profiles} = await json('docs/creator-profiles.json');
+assert.equal(new Set(profiles.map(p=>p.id)).size,profiles.length);
+assert.deepEqual(profiles.flatMap(p=>p.works).sort(),works.map(w=>w.assetId).sort());
+await file('docs/community.js');
+
 assert.deepEqual(works.map(w=>w.assetId).sort(),Object.keys(studies).sort());
 for (const {assetId, card} of works) {
   const study=studies[assetId];

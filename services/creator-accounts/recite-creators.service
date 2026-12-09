@@ -1,0 +1,19 @@
+[Unit]
+Description=ReCite creator accounts and public comments
+After=network-online.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=recite-creators
+StateDirectoryMode=0700
+UMask=0077
+EnvironmentFile=-/etc/recite-creators/mail.env
+ExecStart=/usr/bin/python3 -B /opt/recite-creators/current/services/creator-accounts/server.py --site /opt/recite-creators/current/docs --db /var/lib/recite-creators/accounts.sqlite3 --origin https://digbuild.press --port 18794
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

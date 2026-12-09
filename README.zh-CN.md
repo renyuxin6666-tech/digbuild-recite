@@ -52,3 +52,7 @@ codex plugin add recite@digbuild-recite-public
 - **创作者**可以从交付一件作品开始，了解哪些记录适合交给合作方。[创作者实操](guides/creator-credit.md)
 - **开发者**可以沿着一次工具调用，检查版本匹配、修改和采用分别在哪一步发生。[架构、工具与证据范围](guides/architecture.md)
 - **研究者**可以查看当前公开实现和研究原型各自验证了什么。[研究页](https://renyuxin6666-tech.github.io/digbuild-recite/research/) · [软件引用](CITATION.cff)
+
+## 创作者主页与账号
+
+[公开作者主页](https://renyuxin6666-tech.github.io/digbuild-recite/creators/?profile=ren-yuxin&lang=zh)展示作品与引用数。[独立账号服务](services/creator-accounts/README.md)支持邮箱验证码、按归属访问的私有面板和公开评论。正式发信配置就绪后开放登录。

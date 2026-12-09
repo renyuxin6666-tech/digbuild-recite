@@ -1006,3 +1006,13 @@ html[lang="zh-CN"] .native {
 .reading pre {max-width:100%;overflow:auto}
 .host-choice {display:flex;align-items:center;gap:.7rem;font-size:.875rem}
 .host-choice select {color:inherit;background:inherit}
+
+.catalog-comments { max-width: 960px; margin: 0 auto; padding: 16px var(--pad) 64px; }
+.asset-comments { border-top: 1px solid var(--rule); margin-top: 18px; padding: 16px 0 24px; }
+.comments-head,.session-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.comments-head h2 { margin: 0; font-size:20px; font-weight:600; }
+.comments-head a { color:var(--accent); min-height:44px; display:inline-flex; align-items:center; }
+.asset-comments p,.session-bar { color:var(--dim); font-size:14px; }
+.asset-comments article { border-bottom:1px solid var(--rule); padding:14px 0; overflow-wrap:anywhere; }
+.asset-comments article time { font-size:12px; color:var(--dim); margin-left:12px; }
+.asset-comments article p { white-space:pre-wrap; color:var(--paper); margin:5px 0; }
