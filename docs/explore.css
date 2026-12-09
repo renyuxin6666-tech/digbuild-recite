@@ -533,6 +533,28 @@ dialog::backdrop {
   margin-top: 30px;
   padding-top: 8px;
 }
+.research-note h1 {
+  font-size: clamp(32px, 4.7vw, 56px);
+  line-height: 1.17;
+  letter-spacing: -0.03em;
+}
+.research-note h2 {
+  font-size: clamp(20px, 2.8vw, 27px);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.research-note footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-top: 16px;
+}
+.research-note footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 .reading code {
   font:
     13px Consolas,

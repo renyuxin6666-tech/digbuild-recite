@@ -20,7 +20,7 @@ let cn = false;
 try {
   cn = localStorage.getItem("recite-language") === "zh";
 } catch {}
-if (location.pathname.replace(/\/+$/, '').endsWith('/creators')) {
+if (['/creators', '/research'].includes(location.pathname.slice(mount.length).replace(/\/+$/, ''))) {
   const preference = new URLSearchParams(location.search).get('lang');
   if (['en','zh'].includes(preference)) cn = preference === 'zh';
 }
@@ -532,39 +532,34 @@ function buildExplore() {
 }
 function reader(research) {
   if (!research) return showInstall({ element: $("app"), t, at, github });
-  document.title =
-    (research ? t("Research", "研究") : t("Get the plugin", "获取插件")) +
-    " — ReCite";
-  $("app").innerHTML =
-    '<article class="reading"><div class="micro">DIGBUILD / ReCite</div>' +
-    "<h1>" +
-        t("Research", "研究") +
-        "</h1><p>" +
-        t(
-          "A creator hands over a model, and a second person delivers a revision made in Codex. Can the recipient tell whose work the revision used and which version it came from? A component library or a parametric workflow can pass through the same hands. ReCite starts with a Blender model so the handoff, edit and source credit can be inspected together.",
-          "创作者交出模型，另一个人用 Codex 改好后交付。收到成品的人，还能查到它采用了谁做的哪一版吗？一套构件库、一段参数化流程，也会在多个项目之间传递。ReCite 先从 Blender 模型做起，让人能核对一次真实的交付、修改和署名。",
-        ) +
-        "</p><section><h2>" +
-        t("A change you can check", "可以复查的一次修改") +
-        "</h2><p>" +
-        t(
-          "In a local Blender test, an agent moved a door in a synthetic scene. A separate process reopened the result and checked the door and a reference object. The source file retained its original digest.",
-          "在本地 Blender 测试中，Agent 移动了合成场景中的一扇门。另一个进程重新打开结果，检查门与参照物的位置，并核对源文件摘要。",
-        ) +
-        "</p></section><section><h2>" +
-        t("The public collection", "公开建筑收藏") +
-        "</h2><p>" +
-        t(
-          "The 3D studies are reduced surfaces and point samples of the architectural models, shown with an interpretive material palette. The handoff identifies the editable source version and its declared author. An agent checks the local file before attempting an edit. Each model needs its own task check.",
-          "三维预览来自建筑模型的简化表面和采样点，使用展览配色。交接单标明可编辑源文件的版本和声明作者。Agent 先核对本地文件，再针对选定模型和任务检查能否修改。",
-        ) +
-        '</p><a href="' +
-        github +
-        '">' +
-        t("Code and reproduction instructions", "代码与复现说明") +
-        " ↗</a></section>"
-      +
-    "</article>";
+  document.title = t("Research", "研究") + " — ReCite";
+  const caseUrl = at("/cases/huayan/" + t("en.html", ""));
+  $("app").innerHTML = `<article class="reading research-note">
+    <header>
+      <div class="micro">${t("ReCite Research", "ReCite 研究")}</div>
+      <h1>${t("When AI can always make more, what gives a work lasting value?", "AI 时代，一件作品的价值如何延续？")}</h1>
+      <p>${t(
+        "AI makes it cheaper to generate a model, an effect or a web component. When every version goes to one site, that site bears the cost of storing and serving the files. A carefully crafted original can disappear among similar versions. Even a popular download tells its maker little about what someone went on to build with it.",
+        "用 AI 做出一个模型、一段动效或一个网页组件，正变得越来越容易。当每个版本都上传到同一网站，存储和分发的压力也集中在一处。精心打磨的原作容易淹没在相似版本里，即使下载量很高，作者也很难知道自己的作品究竟帮谁完成了什么。"
+      )}</p>
+    </header>
+    <section><h2>${t("Creators keep the files. Agents find what a project needs.", "创作者保管原件，Agent 按任务找作品")}</h2>
+      <p>${t(
+        "In ReCite’s decentralised network, creators publish a description, version and licence in a searchable directory. The source files stay with their holders. For a given task, the requesting agent finds a suitable asset and negotiates access with the holder’s agent through Agent2Agent (A2A). Once authorised, it fetches the files and checks that it received the agreed version.",
+        "在 ReCite 的去中心化网络中，创作者登记作品说明、版本和许可，原文件可以留在自己手中。使用者的 Agent 根据任务检索作品，通过 Agent2Agent（A2A）与持有方的 Agent 协商授权，再点对点取得文件，核对收到的是否正是约定的版本。"
+      )}</p></section>
+    <section><h2>${t("Trace a contribution to the version actually used", "谁用了哪一版，原作者可以核对")}</h2>
+      <p>${t(
+        "In the research prototype, a consortium blockchain stores only digital fingerprints of records such as version manifests and adoption receipts. A change to a file or receipt can be detected by checking its fingerprint. A creator can trace a later work back to the version it used. Repeated use of that version within one unit of work counts as one citation.",
+        "在研究原型中，联盟链只保存版本和采用凭证等记录的数字指纹。文件或凭证被改动后，核对指纹就能发现差异。原作者可以追溯后续作品采用了自己的哪一版，同一项工作对同一版本的引用只计一次。"
+      )}</p>
+      <p>${t(
+        "These citations give creators a basis for discussing rewards. An open question is how to combine verified use with measured savings, such as the tokens saved on the same task, to calculate a creator’s share.",
+        "可核验的引用为创作者奖励提供了依据。我们接下来要验证，能否把复用在同一任务中实际省下的 Token 也计入奖励，让原作者分享这部分收益。"
+      )}</p></section>
+    <footer><a href="${caseUrl}">${t("See how the Huayan Hall model was reused", "查看华严寺大雄宝殿的接续案例")} →</a>
+      <a href="${github}">${t("Code and reproduction guide", "代码与复现说明")} ↗</a></footer>
+  </article>`;
 }
 async function boot() {
   nav();
@@ -637,7 +632,7 @@ $("language").onclick = () => {
       }
       $("rail").scrollLeft = offset;
     });
-  } else if (path() === "/creators") {
+  } else if (path() === "/creators" || path() === "/research") {
     const url=new URL(location.href);url.searchParams.set("lang",cn?"zh":"en");history.replaceState(null,"",url);
     void boot();
   } else reader(path() === "/research");
