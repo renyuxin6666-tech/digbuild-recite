@@ -21,7 +21,7 @@ let cn = false;
 try {
   cn = localStorage.getItem("recite-language") === "zh";
 } catch {}
-if (/^\/(creators|research|work\/[a-z0-9-]+)\/?$/.test(location.pathname.slice(mount.length))) {
+if (/^\/(creators|research|install|work\/[a-z0-9-]+)\/?$/.test(location.pathname.slice(mount.length))) {
   const preference = new URLSearchParams(location.search).get('lang');
   if (['en','zh'].includes(preference)) cn = preference === 'zh';
 }
@@ -98,6 +98,7 @@ function nav() {
   $("studio-link").href = at("/studio/" + t("en.html",""));
   $("creators-link").textContent = t("Creators", "创作者");
   $("research-link").textContent = t("Research", "研究");
+  $("install-link").href = at("/install/") + "?client=" + chosenClient() + "&lang=" + t("en","zh");
   $("install-link").textContent = t("Get plugin ↗", "获取插件 ↗");
   $("language").textContent = t("中文", "EN");
   for (const [id, active] of [
@@ -188,7 +189,7 @@ function openSheet() {
     " · " +
     escape(w.card?.version || w.versions[0].version) +
     ' · <a href="' +
-    at("/install/") + "?client=" + chosenClient() +
+    at("/install/") + "?client=" + chosenClient() + "&amp;lang=" + t("en","zh") +
     '">' +
     t("Install plugin", "安装插件") +
     ' ↗</a></p><span id="copy-status" role="status"></span>';
@@ -211,7 +212,7 @@ function openSheet() {
     $("handoff").href = handoffUrl();
     $("copy").textContent = t("Copy for ", "复制给 ") + clients[chosenClient()];
     $("copy-status").textContent = "";
-    $("sheet-content").querySelector(".small a:last-child").href = at("/install/") + "?client=" + chosenClient();
+    $("sheet-content").querySelector(".small a:last-child").href = at("/install/") + "?client=" + chosenClient() + "&lang=" + t("en","zh");
     handoffPrompt = message + "\n\n" + reference + "\n" + new URL(handoffUrl(), location.origin).href;
   }
   $("handoff-client").onchange = e => { chooseClient(e.target.value); updateClient(); };
@@ -598,6 +599,11 @@ async function boot() {
 }
 $("language").onclick = () => {
   cn = !cn;
+  if (path() === "/install") {
+    const currentUrl = new URL(location.href);
+    currentUrl.searchParams.set("lang", cn ? "zh" : "en");
+    history.replaceState(null, "", currentUrl);
+  }
   try {
     localStorage.setItem("recite-language", cn ? "zh" : "en");
   } catch {}
