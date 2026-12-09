@@ -1,0 +1,43 @@
+{
+  "manifest_version": "0.3",
+  "name": "recite",
+  "display_name": "ReCite",
+  "version": "0.4.1",
+  "description": "Find creative assets by task and keep the creator and source version with the result.",
+  "author": {
+    "name": "DIGBUILD"
+  },
+  "homepage": "https://renyuxin6666-tech.github.io/digbuild-recite/",
+  "server": {
+    "type": "node",
+    "entry_point": "scripts/launch.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/scripts/launch.mjs",
+        "--host",
+        "claude-desktop"
+      ],
+      "env": {
+        "RECITE_PROJECT_ROOT": "${user_config.project}",
+        "RECITE_BLENDER_PATH": "${user_config.blender}"
+      }
+    }
+  },
+  "user_config": {
+    "project": {
+      "type": "directory",
+      "title": "Project folder (optional)",
+      "description": "Choose the project where ReCite may write results. Leave empty to browse the catalog.",
+      "required": false,
+      "default": ""
+    },
+    "blender": {
+      "type": "file",
+      "title": "Blender executable (optional)",
+      "description": "Select Blender for local model checks and edits.",
+      "required": false,
+      "default": ""
+    }
+  }
+}

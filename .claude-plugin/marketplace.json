@@ -1,0 +1,17 @@
+{
+  "name": "digbuild-recite-public",
+  "metadata": {
+    "description": "Find creative assets and retain their provenance with ReCite."
+  },
+  "owner": {
+    "name": "DIGBUILD"
+  },
+  "plugins": [
+    {
+      "name": "recite",
+      "source": "./plugins/recite",
+      "description": "Task discovery, motion reuse and bounded Blender continuation",
+      "version": "0.4.1"
+    }
+  ]
+}

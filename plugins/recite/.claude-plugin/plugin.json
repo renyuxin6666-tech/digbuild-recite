@@ -1,7 +1,16 @@
 {
   "name": "recite",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Find creative assets by task, reuse a local motion preset or Blender model, and keep its source with the result.",
   "author": { "name": "DIGBUILD" },
-  "mcpServers": "./mcp/claude.json"
+  "mcpServers": {
+    "recite": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/scripts/launch.mjs",
+        "--host",
+        "claude-code"
+      ]
+    }
+  }
 }

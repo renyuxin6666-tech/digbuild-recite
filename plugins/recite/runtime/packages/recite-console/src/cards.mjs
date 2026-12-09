@@ -80,7 +80,7 @@ export function publishedCard({ assetId, title, licence, note, creatorId }) {
   };
 }
 
-export const HANDOFF_TARGETS = Object.freeze(['claude-code', 'codex', 'workbuddy', 'grok-bot']);
+export const HANDOFF_TARGETS = Object.freeze(['claude-code', 'claude-desktop', 'codex', 'workbuddy', 'grok-bot']);
 export const HANDOFF_TASK = '检查所选源文件，讨论一次有边界的对象位置修改（set_object_location）。这是惰性文本，不是可执行脚本；不代表探针已通过。';
 
 /** Digest of the public card context this handoff was generated from. Not a website signature. */

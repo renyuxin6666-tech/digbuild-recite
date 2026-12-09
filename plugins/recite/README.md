@@ -1,4 +1,8 @@
-# ReCite for Codex, WorkBuddy and Grok Bot
+# ReCite for Claude, Codex, WorkBuddy and Grok Bot
+
+In a Claude Code session, run `/plugin install recite --marketplace renyuxin6666-tech/digbuild-recite`.
+
+[Install in Claude Code](https://renyuxin6666-tech.github.io/digbuild-recite/install/?client=claude-code) · [Download the Claude Desktop extension](https://github.com/renyuxin6666-tech/digbuild-recite/releases/download/v0.4.1/recite-claude-desktop.mcpb)
 
 [Choose your client and connect ReCite](https://renyuxin6666-tech.github.io/digbuild-recite/install/)
 

@@ -1,6 +1,6 @@
 # ReCite
 
-**让 Agent 找到别人做好的作品，接着创作，把来源带进新成果。** 告诉 Codex、WorkBuddy 或 Grok Bot 你想做什么。它可以按任务检索建筑或动效，也能读一份由创作者分享的脚本、组件清单。创作者只需提供作品说明和版本指纹，源文件可以留在自己手里。
+**让 Agent 找到别人做好的作品，接着创作，把来源带进新成果。** 告诉 Claude、Codex、WorkBuddy 或 Grok Bot 你想做什么。它可以按任务检索建筑或动效，也能读一份由创作者分享的脚本、组件清单。创作者只需提供作品说明和版本指纹，源文件可以留在自己手里。
 
 [观看《下一位创作者》并试用动效](https://renyuxin6666-tech.github.io/digbuild-recite/studio/) · [打开创作者看板](https://renyuxin6666-tech.github.io/digbuild-recite/creators/?lang=zh) · [选择客户端并安装](https://renyuxin6666-tech.github.io/digbuild-recite/install/) · [English](README.md)
 
@@ -36,6 +36,10 @@ node examples/first-reuse/run.mjs --blender "D:/Blender/blender.exe"
 
 将最后一行的路径换成本机的 Blender 可执行文件。程序会生成一个专用的两构件场景，保留原文件，输出修改后的副本和可以交还作者的记录。[中文操作与结果解读](guides/first-reuse.zh-CN.md)
 
+## 把插件装进 Claude
+
+[下载 Claude 桌面扩展](https://github.com/renyuxin6666-tech/digbuild-recite/releases/download/v0.4.1/recite-claude-desktop.mcpb) · [Claude Code 安装步骤](https://renyuxin6666-tech.github.io/digbuild-recite/install/?client=claude-code&lang=zh)
+
 ## 把插件装进 Codex
 
 ```sh
@@ -43,7 +47,7 @@ codex plugin marketplace add renyuxin6666-tech/digbuild-recite
 codex plugin add recite@digbuild-recite-public
 ```
 
-新开项目对话即可检索作品。编辑前还需要绑定本地项目与 Blender。网站中的 13 座建筑提供浏览和版本交接，完整可编辑模型由获准持有者另行交付。[安装与排错](guides/install.md) · [插件 v0.4.0](https://github.com/renyuxin6666-tech/digbuild-recite/releases/tag/v0.4.0)
+新开项目对话即可检索作品。编辑前还需要绑定本地项目与 Blender。网站中的 13 座建筑提供浏览和版本交接，完整可编辑模型由获准持有者另行交付。[安装与排错](guides/install.md) · [插件 v0.4.1](https://github.com/renyuxin6666-tech/digbuild-recite/releases/tag/v0.4.1)
 
 ## 深入了解
 

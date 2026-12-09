@@ -30,3 +30,11 @@ The plugin exposes its tool descriptions and inputs in [tools.mjs](../plugins/re
 The [handoff](../examples/first-reuse/evidence/handoff.json) supplies the expected source digest, licence and declared attribution. The [adoption](../examples/first-reuse/evidence/adoption.json) identifies the logical use, source version, checkpoints and result check. The [provenance record](../examples/first-reuse/evidence/provenance.json) names the derived version, its output digest and its parent. A checkpoint also covers observed scene state, so it serves a different purpose from a raw file hash.
 
 The local runner recognises a bounded move of a named object in a supported self-contained scene. Its probes cannot certify architectural accuracy, engineering safety or ownership. A local result can be shared with a collaborator. The public preview does not aggregate it into a creator-wide total. The broader research prototype investigates agent-to-agent acquisition and ledger-backed credit. Financial compensation, open-ended asset adapters and community-scale outcomes remain research and product questions. [Research overview](https://renyuxin6666-tech.github.io/digbuild-recite/research/)
+
+## Where a citation is recorded
+
+The distributed plugin keeps new project activity in the selected project's `.recite/state.json`. The public creator account service stores sign-ins and comments in SQLite. The Huayan citation count uses the archived receipt for that work.
+
+The Huayan handoff used a local Hyperledger Fabric development network. On its `reciteadoption` channel, the `reciteadoptions` chaincode registered the source in block 12. Block 14 records the adoption, binding the source and result versions to the digest of the original usage record. Two peers read back the same block hash and the same transaction, validated as `VALID` with endorsements from `Org1MSP` and `Org2MSP`. Blender independently checked the geometry. The public site serves an archived extract. The source model, sign-in details and public comments stay off chain. The case records neither a payment nor measured token savings.
+
+[Huayan author receipt](../examples/huayan-handoff/evidence/author.json) · [Returned file comparison](../examples/huayan-handoff/evidence/return.json)

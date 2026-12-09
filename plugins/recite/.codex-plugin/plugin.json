@@ -1,6 +1,6 @@
 {
   "name": "recite",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Find creative assets by task, reuse a local motion preset or Blender model, and keep its source with the result.",
   "author": { "name": "DIGBUILD" },
   "skills": "./skills/",

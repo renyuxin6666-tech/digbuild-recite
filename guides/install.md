@@ -2,11 +2,26 @@
 
 The public plugin is `recite@digbuild-recite-public`. Its MCP server runs locally under Node.js 20 or newer. Blender is needed for checks and edits. Browsing the bundled declarations only needs Node.js.
 
-[中文交互安装说明](https://renyuxin6666-tech.github.io/digbuild-recite/install/) · [Codex](#install-in-codex) · [WorkBuddy](#workbuddy-desktop) · [Grok Bot](#grok-bot)
+[中文交互安装说明](https://renyuxin6666-tech.github.io/digbuild-recite/install/) · [Claude Code](#claude-code) · [Claude Desktop](#claude-desktop) · [Codex](#install-in-codex) · [WorkBuddy](#workbuddy-desktop) · [Grok Bot](#grok-bot)
+
+## Claude Code
+
+Install the marketplace and plugin in a terminal.
+
+```sh
+claude plugin marketplace add renyuxin6666-tech/digbuild-recite
+claude plugin install recite@digbuild-recite-public
+```
+
+Open a new Claude Code session and check ReCite with `/mcp`. Try the first request below. To save a result, set `RECITE_PROJECT_ROOT` to your chosen absolute project directory before launching Claude Code. Model checks also need `RECITE_BLENDER_PATH`. [Claude Code documentation](https://code.claude.com/docs/en/discover-plugins)
+
+## Claude Desktop
+
+Download [the ReCite desktop extension](https://github.com/renyuxin6666-tech/digbuild-recite/releases/download/v0.4.1/recite-claude-desktop.mcpb) on macOS or Windows and open it with Claude Desktop. Review the extension and select **Install**. Start a new chat and try the request below. In **Settings → Extensions → ReCite**, choose a project folder to save results. Select a Blender executable for model checks and edits. Leave both settings empty to browse.
 
 ## WorkBuddy Desktop
 
-1. Install Node.js 20+ on the Windows or macOS computer that runs WorkBuddy. Extract the [v0.4.0 plugin ZIP](https://github.com/renyuxin6666-tech/digbuild-recite/releases/tag/v0.4.0) into a directory you intend to keep.
+1. Install Node.js 20+ on the Windows or macOS computer that runs WorkBuddy. Extract the [v0.4.1 plugin ZIP](https://github.com/renyuxin6666-tech/digbuild-recite/releases/tag/v0.4.1) into a directory you intend to keep.
 2. From its top directory run `node plugins/recite/scripts/client-config.mjs workbuddy`. The output uses the actual paths to Node and the ReCite launcher, including paths with spaces.
 3. Open the desktop connector settings and choose **Add MCP**. Add the printed `recite` entry inside the existing `mcpServers` object. Save, review and enable the connector. Start a new conversation and try the request below.
 
@@ -19,8 +34,8 @@ Command connectors run on the **Bot’s cloud computer** and can be used by the 
 1. On the Bot’s computer, use a terminal in your chosen directory, or ask the Bot to run these commands there.
 
 ```sh
-git clone --depth 1 --branch v0.4.0 https://github.com/renyuxin6666-tech/digbuild-recite.git recite-0.4.0
-cd recite-0.4.0
+git clone --depth 1 --branch v0.4.1 https://github.com/renyuxin6666-tech/digbuild-recite.git recite-0.4.1
+cd recite-0.4.1
 node plugins/recite/scripts/client-config.mjs grok-bot
 ```
 
@@ -40,7 +55,7 @@ codex plugin marketplace add renyuxin6666-tech/digbuild-recite
 codex plugin add recite@digbuild-recite-public
 ```
 
-Alternatively, extract `recite-agents.zip` from [release v0.4.0](https://github.com/renyuxin6666-tech/digbuild-recite/releases/tag/v0.4.0). Run `codex plugin marketplace add .` from its extracted root, then the same plugin-add command. The Release includes a SHA-256 file for the standalone ZIP.
+Alternatively, extract `recite-agents.zip` from [release v0.4.1](https://github.com/renyuxin6666-tech/digbuild-recite/releases/tag/v0.4.1). Run `codex plugin marketplace add .` from its extracted root, then the same plugin-add command. The Release includes a SHA-256 file for the standalone ZIP.
 
 Open a fresh project chat. Ask: **“Use ReCite to find Villa Savoye and show its source declaration.”** Finding a work checks the catalogue path. A model edit requires a project binding and a Blender executable.
 
