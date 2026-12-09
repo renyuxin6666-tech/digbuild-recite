@@ -4,6 +4,18 @@ The public plugin is `recite@digbuild-recite-public`. Its MCP server runs locall
 
 [中文交互安装说明](https://renyuxin6666-tech.github.io/digbuild-recite/install/) · [Claude Code](#claude-code) · [Claude Desktop](#claude-desktop) · [Codex](#install-in-codex) · [WorkBuddy](#workbuddy-desktop) · [Grok Bot](#grok-bot)
 
+## Ask your agent to install ReCite
+
+```text
+Install ReCite for my current agent using https://github.com/renyuxin6666-tech/digbuild-recite/blob/v0.4.1/guides/install.md, reuse it if already installed, then use ReCite to find a particle portal for a game and tell me the work and its creator, prompting me if I need to confirm installation or open a new chat.
+```
+
+中文版
+
+```text
+请按 https://github.com/renyuxin6666-tech/digbuild-recite/blob/v0.4.1/guides/install.md 为我当前使用的 Agent 安装 ReCite（已安装可跳过），然后用 ReCite 搜索「游戏粒子传送门」并告诉我找到的作品和作者，如需我确认安装或新开对话请提醒我。
+```
+
 ## Claude Code
 
 Install the marketplace and plugin in a terminal.

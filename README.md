@@ -4,6 +4,12 @@
 
 [Watch The Next Maker and try the effect](https://renyuxin6666-tech.github.io/digbuild-recite/studio/en.html) · [Creator desk](https://renyuxin6666-tech.github.io/digbuild-recite/creators/) · [Choose your client](https://renyuxin6666-tech.github.io/digbuild-recite/install/) · [中文](README.zh-CN.md)
 
+## Paste this into your agent
+
+```text
+Install ReCite for my current agent using https://github.com/renyuxin6666-tech/digbuild-recite/blob/v0.4.1/guides/install.md, reuse it if already installed, then use ReCite to find a particle portal for a game and tell me the work and its creator, prompting me if I need to confirm installation or open a new chat.
+```
+
 [![Watch the 52-second launch film](docs/studio/poster.jpg)](https://renyuxin6666-tech.github.io/digbuild-recite/studio/en.html)
 
 - [Orbital Echo](examples/orbital-echo/) — use a particle preset in a game portal and a web palette component. Inspect both local receipts.

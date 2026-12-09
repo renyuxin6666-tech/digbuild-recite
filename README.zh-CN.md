@@ -4,6 +4,12 @@
 
 [观看《下一位创作者》并试用动效](https://renyuxin6666-tech.github.io/digbuild-recite/studio/) · [打开创作者看板](https://renyuxin6666-tech.github.io/digbuild-recite/creators/?lang=zh) · [选择客户端并安装](https://renyuxin6666-tech.github.io/digbuild-recite/install/) · [English](README.md)
 
+## 复制给你的 Agent
+
+```text
+请按 https://github.com/renyuxin6666-tech/digbuild-recite/blob/v0.4.1/guides/install.md 为我当前使用的 Agent 安装 ReCite（已安装可跳过），然后用 ReCite 搜索「游戏粒子传送门」并告诉我找到的作品和作者，如需我确认安装或新开对话请提醒我。
+```
+
 [![播放 52 秒短片《下一位创作者》](docs/studio/poster.jpg)](https://renyuxin6666-tech.github.io/digbuild-recite/studio/)
 
 | 我想试什么 | 从这里开始 |
