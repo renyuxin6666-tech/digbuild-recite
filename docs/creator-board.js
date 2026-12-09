@@ -1,3 +1,4 @@
+import { showAltarDetail } from "./altar-detail.js";
 import { createValidator } from "./board-validator.mjs";
 import {
   base64,
@@ -18,7 +19,6 @@ const escape = (value) =>
         c
       ],
   );
-const short = (s) => s.slice(0, 10) + "…" + s.slice(-6);
 const num = (n) => n.toLocaleString();
 const params = () => new URLSearchParams(location.search);
 const replyFile = async (file) => {
@@ -82,9 +82,9 @@ export async function showBoard({ element, t, at }) {
     t("Creator views", "看板视图") +
     '">' +
     [
-      ["sample", t("Field case", "公开案例")],
-      ["inbox", t("My inbox", "我的看板")],
-      ["write", t("Write to a creator", "给作者回信")],
+      ["sample", t("Featured work", "作品案例")],
+      ["inbox", t("Inbox", "收件箱")],
+      ["write", t("Write a reply", "写回信")],
     ]
       .map(
         ([id, label]) =>
@@ -234,81 +234,52 @@ export async function showBoard({ element, t, at }) {
         "/previews/huayan-mahavira" +
           (document.querySelector("meta[name=recite-static]") ? ".jpg" : ""),
       );
-      body.innerHTML =
-        '<section class="case-lead"><div class="desk-cover"><img src="' +
-        preview +
-        '" alt="' +
-        t(
-          "Reconstruction of the Mahavira Hall at Huayan Monastery",
-          "华严寺大雄宝殿重建模型",
-        ) +
-        '"><div>' +
-        t("Huayan Monastery · Datong", "大同 · 华严寺大雄宝殿") +
-        '</div></div><div class="case-word"><p class="desk-kicker">' +
-        t("Ren Yuxin’s model · Field case", "任宇新的模型 · 真实接续") +
-        "</p><h2>" +
-        t(
-          "He shared a hall. A new version came back.",
-          "他交出一座大殿，收回一个新版本。",
-        ) +
-        "</h2><p>" +
-        t(
-          "B started with the hall Ren Yuxin had already built, reshaped the altar and returned the model. The creator reopened it to see exactly what had changed.",
-          "接手者 B 沿用任宇新做好的大殿，改了佛坛，再把模型交还。原作者重新打开作品，就能看到自己的哪部分工作被保留、对方又加了什么。",
-        ) +
-        '</p><a class="desk-link" href="' +
-        at("/cases/huayan/" + t("en.html", "")) +
-        '">' +
-        t("Compare the two versions", "对照原作与回传成果") +
-        " ↗</a></div></section>" +
-        '<section class="case-facts"><div><b>' +
-        author.matchingReferences +
-        "</b><span>" +
-        t("recorded adoption", "次有回执的采用") +
-        "</span></div><div><b>" +
-        num(author.geometry.matchingOtherObjects) +
-        "</b><span>" +
-        t(
-          "other objects matched on checked fields",
-          "个其他对象的已查字段一致",
-        ) +
-        "</span></div><div><b>" +
-        t("B → Ren", "B → 任宇新") +
-        "</b><span>" +
-        t("result returned to creator", "成果已经交回原作者") +
-        "</span></div></section>" +
-        '<div class="desk-pair"><section><h2>' +
-        t("What the citation proves", "这条引用有什么凭据") +
-        "</h2><p>" +
-        t(
-          "The author’s archived receipt ties the returned model to its source. The project’s development ledger recorded the reference in block ",
-          "作者端归档回执把回传模型与原作对应起来。研发测试链记录了这条引用，所在区块为 ",
-        ) +
-        Number(author.developmentLedger.blockNumber) +
-        t(".", "。") +
-        '</p><a href="' +
-        "https://github.com/renyuxin6666-tech/digbuild-recite/blob/fd54c6b1495a896673978cf0897eaee3d4656c5b/examples/huayan-handoff/evidence/author.json" +
-        '">' +
-        t("Inspect the fixed archive copy", "核对固定版本的回执") +
-        " ↗</a></section><section><h2>" +
-        t("What the borrower saved", "借用者省下了什么") +
-        "</h2><p>" +
-        t(
-          "B reused the column layout, existing altar position and plaster material. Token use and compensation were not measured in this case.",
-          "B 沿用了既有柱网、佛坛定位和朱赭色材质，可以直接做台身收边。这次没有采集 Token 对照，也没有付款记录。",
-        ) +
-        "</p>" +
-        guidance +
-        "</section></div>" +
-        '<footer class="desk-foot"><a class="desk-primary" href="' +
-        here("inbox") +
-        '">' +
-        t("Open my creator desk", "打开我的看板") +
-        ' →</a><a href="' +
-        at("/creators/#record") +
-        '">' +
-        t("Follow a Blender adoption", "看一次 Blender 采用") +
-        " ↗</a></footer>";
+      const caseUrl = at("/cases/huayan/" + t("en.html", ""));
+      body.innerHTML = `
+        <section class="featured-work" aria-labelledby="work-title">
+          <div class="work-cover">
+            <img src="${preview}" width="1600" height="1000" alt="${t("The tiled roof and red facade of the hall", "大殿的灰瓦屋面与朱红殿门")}">
+            <div class="work-credit">
+              <h2 id="work-title">${t("Mahavira Hall, Huayan Monastery", "华严寺大雄宝殿")}</h2>
+              <p>${t("Model by Ren Yuxin", "原作 · 任宇新")}</p>
+            </div>
+          </div>
+          <div class="return-row">
+            <div class="return-copy"><h3>${t("Collaborator B returned a new version", "接手者 B 交回了新版本")}</h3>
+            <p>${t("Kept the hall and reshaped the sides of the altar.", "沿用大殿模型，把佛坛的直边改成了分层边缘。")}</p></div>
+            <button type="button" class="detail-toggle" aria-controls="altar-detail" aria-expanded="false"></button>
+          </div>
+          <section id="altar-detail" aria-label="${t("Altar edge comparison", "佛坛边缘对比")}" hidden>
+            <div class="altar-pair"></div>
+            <a class="full-case" href="${caseUrl}#edit">${t("Full case and records", "完整案例与回执")} <span aria-hidden="true">↗</span></a>
+          </section>
+        </section>`;
+      const toggle = $(".detail-toggle");
+      const panel = $("#altar-detail");
+      let drawing;
+      function label() {
+        const name = panel.hidden
+          ? t("Compare altar", "对比佛坛")
+          : t("Close comparison", "收起对比");
+        toggle.textContent = name;
+        toggle.setAttribute("aria-expanded", String(!panel.hidden));
+      }
+      label();
+      toggle.onclick = async () => {
+        panel.hidden = !panel.hidden;
+        label();
+        if (panel.hidden || drawing) return;
+        drawing = showAltarDetail($(".altar-pair"), json, t);
+        try {
+          await drawing;
+        } catch {
+          drawing = null;
+          $(".altar-pair").textContent = t(
+            "Comparison unavailable. Open the full case below.",
+            "对比图暂时无法加载，可打开下方完整案例。",
+          );
+        }
+      };
     } catch {
       fail();
     }
@@ -327,22 +298,12 @@ export async function showBoard({ element, t, at }) {
     return;
   }
   if (key === "inbox") {
-    body.innerHTML =
-      '<header class="desk-intro"><h2>' +
-      t("Replies to your work", "写给你作品的回信") +
-      "</h2><p>" +
-      t(
-        "Open a link from a borrower, or import their signed reply. Accepted replies stay in this browser. Keep the files to use them on another device.",
-        "打开借用者发来的链接，或导入对方的签名回信。收下的回信保存在这个浏览器，留好文件就能换设备查看。",
-      ) +
-      '</p><label class="desk-file">' +
-      t("Open a reply file", "打开回信文件") +
-      '<input type="file" id="open-reply" accept=".json,application/json"></label> <button class="desk-link" id="invite">' +
-      t("Copy an invitation to reply", "复制回信邀请") +
-      '</button><input id="invite-url" aria-label="' +
-      t("Reply form link", "回信入口") +
-      '" readonly hidden></header><section id="incoming"></section><section id="received"></section>' +
-      guidance;
+    body.innerHTML = `<header class="inbox-head"><div><h2>${t("Received replies", "收到的回信")}</h2>
+      <p>${t("Saved in this browser", "保存在当前浏览器")}</p></div>
+      <div class="desk-actions"><label class="desk-file">${t("Import reply", "导入回信")}<input type="file" id="open-reply" accept=".json,application/json"></label>
+      <button class="desk-primary" id="invite">${t("Invite a reply", "邀请回信")}</button></div>
+      <input id="invite-url" aria-label="${t("Invitation link", "回信邀请链接")}" readonly hidden></header>
+      <section id="incoming"></section><section id="received"></section>`;
     $("#invite").onclick = async () => {
       const link = new URL(here("write"), location.origin).href;
       try {
@@ -439,19 +400,21 @@ export async function showBoard({ element, t, at }) {
             : "";
         $("#received").innerHTML =
           filter +
-          '<div class="case-facts"><div><b>' +
-          forWork.length +
-          "</b><span>" +
-          t("signed replies", "封签名回信") +
-          "</span></div><div><b>" +
-          works.size +
-          "</b><span>" +
-          t("distinct derived results reported", "件回信提及的接续成果") +
-          "</span></div><div><b>" +
-          forWork.filter((x) => x.note.body.comparison).length +
-          "</b><span>" +
-          t("usage comparisons returned", "份用量对照") +
-          "</span></div></div>" +
+          (forWork.length
+            ? '<div class="case-facts"><div><b>' +
+              forWork.length +
+              "</b><span>" +
+              t("signed replies", "封签名回信") +
+              "</span></div><div><b>" +
+              works.size +
+              "</b><span>" +
+              t("distinct derived results reported", "件回信提及的接续成果") +
+              "</span></div><div><b>" +
+              forWork.filter((x) => x.note.body.comparison).length +
+              "</b><span>" +
+              t("usage comparisons returned", "份用量对照") +
+              "</span></div></div>"
+            : "") +
           (forWork.length
             ? '<button id="export-report" class="desk-link">' +
               t("Download contribution summary", "导出贡献摘要") +
@@ -467,22 +430,11 @@ export async function showBoard({ element, t, at }) {
                     t("Keep signed original", "保存签名原件") +
                     " ↓</button></div>",
                 )
-                .join("")
-            : '<div class="desk-empty"><h3>' +
-              t(
-                "Your first reply goes here.",
-                "收到的第一封回信会出现在这里。",
-              ) +
-              "</h3><p>" +
-              t(
-                "After handing over a work, send the reply form to the person using it. They can tell you what they made and which part helped.",
-                "交付作品后，把回信入口发给使用者。对方可以告诉你做出了什么、哪一部分最有帮助。",
-              ) +
-              '</p><a href="' +
-              here("write") +
-              '">' +
-              t("Open the reply form", "填写一封回信") +
-              " →</a></div>");
+                .join("") +
+              guidance
+            : `<div class="desk-empty"><span class="empty-envelope" aria-hidden="true"></span>
+                <h3>${t("No replies yet", "还没有回信")}</h3>
+                <p>${t("Invite someone who used your work to show you what they made.", "邀请用过你作品的人，看看他们做出了什么。")}</p></div>`);
         if ($("#work-filter")) $("#work-filter").onchange = refresh;
         for (const btn of body.querySelectorAll("[data-return]"))
           btn.onclick = () =>
@@ -561,7 +513,7 @@ export async function showBoard({ element, t, at }) {
       const checked = await tools.verify(note);
       $("#incoming").innerHTML =
         "<h2>" +
-        t("Review before saving", "先看回信，再收进看板") +
+        t("New reply", "新回信") +
         "</h2>" +
         noteCard(checked) +
         '<div class="desk-actions"><button class="desk-primary" id="keep">' +
@@ -645,16 +597,8 @@ async function compose({
 }) {
   body.innerHTML =
     '<header class="desk-intro"><h2>' +
-    t(
-      "Tell the maker what their work made possible.",
-      "告诉作者，他的作品帮你做成了什么。",
-    ) +
-    "</h2><p>" +
-    t(
-      "Sign a reply, then send the link or file directly to the creator. They choose whether to keep it.",
-      "签好回信，把链接或文件直接发给作者。对方打开后，就能收进自己的看板。",
-    ) +
-    "</p></header>" +
+    t("A reply to the creator", "给作者的回信") +
+    "</h2></header>" +
     '<form id="reply-form" class="desk-form"><fieldset><legend>' +
     t("Which work?", "你用的是哪件作品？") +
     '</legend><label class="desk-radio"><input type="radio" name="mode" value="files" checked>' +
@@ -663,12 +607,14 @@ async function compose({
     t("I tried the public Orbital Echo demo", "我试玩了公开动效「星环回响」") +
     '</label><div id="choose-records"><label class="desk-file">' +
     t("Choose use records", "选择项目回执") +
-    '<input type="file" id="use-files" accept=".json,application/json" multiple></label><small>' +
+    '<input type="file" id="use-files" accept=".json,application/json" multiple></label><details class="file-help"><summary>' +
+    t("Which files?", "选哪些文件？") +
+    "</summary><small>" +
     t(
       "For motion, choose receipt.json in recite-outputs. For Blender, select handoff.json, adoption.json and provenance.json from the credit export together.",
       "动效选 recite-outputs 里的 receipt.json。建筑选署名导出目录中的 handoff.json、adoption.json、provenance.json 三个文件。",
     ) +
-    '</small></div><p id="source-info" aria-live="polite"></p></fieldset>' +
+    '</small></details></div><p id="source-info" aria-live="polite"></p></fieldset>' +
     "<label>" +
     t("Name or alias", "你的署名或代号") +
     '<input name="by" maxlength="60" required autocomplete="off"></label><label><span id="outcome-label"></span><input name="outcome" maxlength="160" required></label><label id="url-label">' +
@@ -696,7 +642,7 @@ async function compose({
     t("Using the work", "采用作品") +
     '<input name="reuse" type="number" min="0" max="1000000000" step="1"></label></div></div></fieldset>' +
     '<button type="submit" id="sign" class="desk-primary" disabled>' +
-    t("Sign my reply", "签名生成回信") +
+    t("Create reply", "生成回信") +
     " →</button><small>" +
     t(
       "Anyone you send the reply to can read its contents. Your model and conversation stay out of the reply.",
@@ -745,13 +691,7 @@ async function compose({
       }
       if (ticket !== sequence) return;
       work = selected;
-      $("#source-info").textContent =
-        work.creator +
-        " · " +
-        work.title +
-        " · " +
-        short(work.source) +
-        (preview ? t(" · feedback on a preview", " · 试玩反馈") : "");
+      $("#source-info").textContent = work.creator + " · " + work.title;
       $("#sign").disabled = false;
       compare();
     } catch {
