@@ -2,7 +2,7 @@
 
 **Give your agent a task. Let it find work to build on and carry the maker into the result.** Use Claude, Codex, WorkBuddy or Grok Bot to search a collection of buildings, a motion preset or a creator-selected catalog of scripts and components. Share a declaration and version fingerprint while keeping the source file with its holder.
 
-[Watch The Next Maker and try the effect](https://renyuxin6666-tech.github.io/digbuild-recite/studio/en.html) · [Creator desk](https://renyuxin6666-tech.github.io/digbuild-recite/creators/) · [Choose your client](https://renyuxin6666-tech.github.io/digbuild-recite/install/) · [中文](README.zh-CN.md)
+[Try the Orbital Echo effect](https://renyuxin6666-tech.github.io/digbuild-recite/studio/en.html) · [Creator desk](https://renyuxin6666-tech.github.io/digbuild-recite/creators/) · [Choose your client](https://renyuxin6666-tech.github.io/digbuild-recite/install/) · [中文](README.zh-CN.md)
 
 ## Paste this into your agent
 
@@ -10,7 +10,6 @@
 Install ReCite for my current agent using https://github.com/renyuxin6666-tech/digbuild-recite/blob/v0.4.1/guides/install.md, reuse it if already installed, then use ReCite to find a particle portal for a game and tell me the work and its creator, prompting me if I need to confirm installation or open a new chat.
 ```
 
-[![Watch the 52-second launch film](docs/studio/poster.jpg)](https://renyuxin6666-tech.github.io/digbuild-recite/studio/en.html)
 
 - [Orbital Echo](examples/orbital-echo/) — use a particle preset in a game portal and a web palette component. Inspect both local receipts.
 - [Huayan field case](https://renyuxin6666-tech.github.io/digbuild-recite/cases/huayan/en.html) — follow a two-maker handoff through the original model, returned geometry and creator readback.

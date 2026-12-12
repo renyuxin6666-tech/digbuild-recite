@@ -1,6 +1,6 @@
 # Orbital Echo · 星环回响
 
-一个游戏作者要给通关做粒子反馈，网页设计师想在导出配色时用上同一份效果。两人可以从任务出发，让 Agent 查找动效。这个可运行样例由 DIGBUILD 制作，动效参数按 CC0-1.0 提供。[看短片并试用两种效果](https://renyuxin6666-tech.github.io/digbuild-recite/studio/)
+一个游戏作者要给通关做粒子反馈，网页设计师想在导出配色时用上同一份效果。两人可以从任务出发，让 Agent 查找动效。这个可运行样例由 DIGBUILD 制作，动效参数按 CC0-1.0 提供。[试用两种效果](https://renyuxin6666-tech.github.io/digbuild-recite/studio/)
 
 ### 第一次使用
 

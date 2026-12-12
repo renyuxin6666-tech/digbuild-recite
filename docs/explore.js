@@ -94,8 +94,6 @@ async function data(url, signal) {
 function nav() {
   document.documentElement.lang = cn ? "zh-CN" : "en";
   $("explore-link").textContent = t("Explore", "探索");
-  $("studio-link").textContent = t("Film", "首映");
-  $("studio-link").href = at("/studio/" + t("en.html",""));
   $("creators-link").textContent = t("Creators", "创作者");
   $("research-link").textContent = t("Research", "研究");
   $("install-link").href = at("/install/") + "?client=" + chosenClient() + "&lang=" + t("en","zh");

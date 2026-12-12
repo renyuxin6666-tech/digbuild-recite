@@ -2,7 +2,7 @@
 
 **让 Agent 找到别人做好的作品，接着创作，把来源带进新成果。** 告诉 Claude、Codex、WorkBuddy 或 Grok Bot 你想做什么。它可以按任务检索建筑或动效，也能读一份由创作者分享的脚本、组件清单。创作者只需提供作品说明和版本指纹，源文件可以留在自己手里。
 
-[观看《下一位创作者》并试用动效](https://renyuxin6666-tech.github.io/digbuild-recite/studio/) · [打开创作者看板](https://renyuxin6666-tech.github.io/digbuild-recite/creators/?lang=zh) · [选择客户端并安装](https://renyuxin6666-tech.github.io/digbuild-recite/install/) · [English](README.md)
+[试用星环回响动效](https://renyuxin6666-tech.github.io/digbuild-recite/studio/) · [打开创作者看板](https://renyuxin6666-tech.github.io/digbuild-recite/creators/?lang=zh) · [选择客户端并安装](https://renyuxin6666-tech.github.io/digbuild-recite/install/) · [English](README.md)
 
 ## 复制给你的 Agent
 
@@ -10,7 +10,6 @@
 请按 https://github.com/renyuxin6666-tech/digbuild-recite/blob/v0.4.1/guides/install.md 为我当前使用的 Agent 安装 ReCite（已安装可跳过），然后用 ReCite 搜索「游戏粒子传送门」并告诉我找到的作品和作者，如需我确认安装或新开对话请提醒我。
 ```
 
-[![播放 52 秒短片《下一位创作者》](docs/studio/poster.jpg)](https://renyuxin6666-tech.github.io/digbuild-recite/studio/)
 
 | 我想试什么 | 从这里开始 |
 | --- | --- |

@@ -45,7 +45,7 @@ for (const r of motionRecords.outputs) {
   assert.equal(createHash('sha256').update(await file('docs/studio/'+r.target+'.html')).digest('hex'), r.outputSHA256);
   assert.equal(r.sourceSHA256,motionRecords.candidate.sha256);
 }
-for (const name of ['index.html','en.html','the-next-maker.mp4','poster.jpg','film-en.vtt','film-zh.vtt']) await file('docs/studio/'+name);
+for (const name of ['index.html','en.html']) await file('docs/studio/'+name);
 
 const {replyTools} = await import('../docs/creator-reply.mjs');
 const {createValidator} = await import('../docs/board-validator.mjs');
